@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dragonfly 03 — 时空蜻蜓 · ChronoFly | VADA 3.0</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f32;--paper:#f6f5ed;--teal:#00685b;--line:#c9d2c7;--lime:#d8f67e}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header,footer{width:min(1120px,90%);margin:auto}
+header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{padding:20px 0;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line)}
+a{color:inherit;text-underline-offset:4px}
+nav{display:flex;gap:22px;font-size:14px}
+.brand{font:bold 21px monospace;letter-spacing:3px}
+.hero{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;padding:45px 0}
+small,.mono,code{font: bold 13px/1.5 ui-monospace,monospace;letter-spacing:1px}
+small,.mono{color:var(--teal);text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(48px,6.8vw,92px)/1.08 Georgia,serif;letter-spacing:-.045em}
+h1{margin:14px 0 20px}
+h2{font-size:clamp(32px,4vw,52px);margin-bottom:18px}
+.hero p{max-width:520px;font-size:19px}
+svg{width:100%;max-height:315px}
+.stages,.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line)}
+article{padding:26px;background:var(--paper)}
+h3{font-size:23px;margin:6px 0}
+article p{font-size:15px}
+article b{display:block;margin-top:15px;color:var(--teal);font-size:14px}
+.panel{margin:40px 0;padding:clamp(20px,4vw,48px);background:var(--ink);color:white;border-radius:16px}
+.panel small{color:var(--lime)}
+.panel h2{margin:8px 0}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:30px 0}
+input{width:100%;accent-color:var(--lime);cursor:pointer}
+select{display:block;padding:12px;width:100%;color:var(--ink);font:inherit;border-radius:6px;margin-top:8px}
+output{font:bold 20px monospace;color:var(--lime)}
+button{background:none;border:1px solid #98afa8;border-radius:40px;color:white;font:inherit;padding:5px 16px;cursor:pointer}
+button:hover{background:#315758}
+.result{padding:18px 20px;border-radius:9px;background:var(--lime);color:var(--ink)}
+.result code{font-size:18px;overflow-wrap:anywhere}
+.outcomes code{color:var(--teal);display:block;margin-bottom:12px}
+footer{font-size:14px;margin:14px auto}
+@media(max-width:720px){.stages,.outcomes,.hero,.inputs{grid-template-columns:1fr}.hero{padding:30px 0 10px}svg{height:190px}article{padding:20px 0}.inputs{gap:20px}nav{gap:14px}.hero p{font-size:17px}}
+nav{flex-wrap:wrap}
+h1{font-size:clamp(36px,6vw,76px)}
+h1 span{display:block;font-family:"Noto Serif CJK SC",serif;letter-spacing:.08em;color:var(--teal);font-size:.78em;margin-top:.18em}
+.route{display:flex;align-items:center;justify-content:center;gap:14px;margin:28px auto;font-size:15px;font-weight:600}
+.route span{background:#e5eddc;padding:10px 14px;border-radius:6px;text-align:center}
+.split{display:grid;gap:6px}
+.split span:last-child{background:#ffead0}
+.panel .claim{margin-top:18px;padding-left:16px;border-left:3px solid var(--lime);font-size:19px}
+.inputs{gap:16px 22px;margin:22px 0}
+label{min-width:0;font-weight:600}
+select{font-size:15px;font-weight:400;background:#fff;border:0}
+.note{margin-top:14px;color:#d1e4df;font-size:14px}
+.result[data-state="UNVERIFIED"]{background:#ffedc8}
+.result[data-state="REJECTED"]{background:#ffd0bc}
+#reason{margin:6px 0}
+#next{font-weight:600}
+.references{margin-top:26px;font-size:14px}
+.references a{display:inline-block;margin:4px 12px 4px 0}
+@media(max-width:720px){.route{flex-direction:column;gap:6px}.route i{transform:rotate(90deg)}.panel{padding:18px 14px}select{font-size:16px;padding:10px 5px}.inputs{gap:16px}}
+</style>
+</head>
+<body>
+<header><span class="brand">VADA</span><nav><a href="dragonfly-01-sufficiency.html">01</a><a href="dragonfly-02-relevance.html">← 02</a><a href="#flow">Workflow</a><a href="#demo">Try a review</a><a href="https://github.com/661818yijack/VADA">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><small>VADA 3.0 &nbsp; / &nbsp; Dragonfly 03 &nbsp; / &nbsp; Reliability</small>
+<h1>ChronoFly<span lang="zh-Hans">时空蜻蜓</span></h1>
+<p>Can we trust this finding here and now? The Spacetime Dragonfly checks what the evidence says, when it applies and where it holds.</p></div>
+<svg viewBox="0 -34 420 350" aria-hidden="true">
+<defs>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a8c0b3"/></pattern>
+<g id="pair" stroke="#07675c" stroke-width="1.5" fill="#a2d7c6" fill-opacity=".55">
+<path d="M207 123 Q180 89 66 53 C7 38 18 76 74 92 Q136 113 207 123Z"/>
+<path d="M207 128 Q99 103 61 121 C12 144 28 174 82 163 Q161 147 207 128Z"/>
+<path fill="none" d="M207 123L43 61M207 128L49 150M90 55L124 92L70 91M107 115L139 137L95 159M144 84L164 107L119 105M72 119L95 144L63 166"/>
+</g></defs>
+<circle cx="210" cy="151" r="142" fill="url(#dots)" stroke="#9bb9ac" stroke-dasharray="3 6"/>
+<circle cx="210" cy="151" r="102" fill="#e6f2c6"/>
+<g stroke="#477f74"><path transform="rotate(0 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(6 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(12 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(18 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(24 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(30 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(36 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(42 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(48 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(54 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(60 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(66 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(72 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(78 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(84 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(90 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(96 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(102 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(108 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(114 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(120 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(126 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(132 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(138 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(144 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(150 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(156 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(162 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(168 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(174 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(180 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(186 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(192 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(198 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(204 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(210 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(216 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(222 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(228 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(234 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(240 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(246 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(252 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(258 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(264 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(270 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(276 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(282 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(288 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(294 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(300 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(306 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(312 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(318 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(324 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(330 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(336 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(342 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(348 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(354 210 151)" d="M210 18v4" stroke-width="1"/></g>
+<g transform="rotate(24 210 151)">
+<use href="#pair"/><use href="#pair" transform="translate(420 0) scale(-1 1)"/>
+<g fill="#123d39"><path d="M202 130H218L213 282L210 292L207 282Z"/>
+<ellipse cx="210" cy="121" rx="13" ry="26"/><circle cx="201" cy="93" r="10"/><circle cx="219" cy="93" r="10"/></g>
+<path stroke="#ceef74" stroke-width="3" d="M205 154h10M205 170h10M205 186h10M206 202h8M206 218h8M207 234h6M207 250h6M208 266h4"/>
+</g></svg>
+</section>
+<section class="stages" id="flow" aria-label="Workflow">
+<article><small>01 / Once</small><h3>Preparation</h3><p>Record the objective, evaluation time and target environment. List each hypothesis with its evidence. Set the investigation budget and prepare the five checks.</p><b>Next → Review</b></article>
+<article><small>02 / Each finding</small><h3>Review</h3><p>Check whether each citation supports the claim. Review its origin, authority, date, environment and motivation independently. Preserve any conflicting evidence.</p><b>Decide or investigate a gap</b></article>
+<article><small>03 / Only for gaps</small><h3>Hunting</h3><p>Trace a disputed source, check for updates or seek a matching observation. Review new evidence. If the hunt yields nothing new or time runs out, report what remains unknown.</p><b>Return ↺ Review</b></article>
+</section>
+<div class="route"><span>Prepare</span><i aria-hidden="true">→</i><span>Review the claim</span><i aria-hidden="true">→</i>
+<div class="split"><span>Decisive evidence → Report</span><span>Missing context → Hunt ↺ Review</span></div></div>
+<section class="panel" id="demo">
+<div class="bar"><small>Interactive example · H7</small><button type="button" id="reset">Reset</button></div>
+<h2>Would this run count as evidence?</h2>
+<p>Evaluate the hypothesis for VS Code Agent Mode in Lab A at 10:00 MYT on 20 December 2026. Change the evidence below to see how the assessment changes.</p>
+<p class="claim">“The LabOps agent can read the required connector logs for H7 in this session.”</p>
+<div class="inputs">
+<label>01 · Provenance<select id="origin"><option value="ok">Original run record</option><option value="gap">Untraceable excerpt</option></select></label>
+<label>02 · Source<select id="source"><option value="ok">Runtime access record</option><option value="gap">General product manual</option></select></label>
+<label>03 · Date / 时间<select id="date"><option value="ok">Current session · 10:00 MYT</option><option value="gap">Before permissions changed</option><option value="unknown">No timestamp</option></select></label>
+<label>04 · Environment / 空间<select id="env"><option value="other">Claude Code · Lab B</option><option value="ok">VS Code · Lab A · same identity</option><option value="gap">VS Code · different identity</option></select></label>
+<label>05 · Motivation<select id="motive"><option value="ok">Routine audit</option><option value="gap">Selective reporting suspected</option></select></label>
+<label>What does the record show?<select id="claim"><option value="yes">Required logs returned</option><option value="no">Access explicitly denied</option><option value="unclear">Request timed out</option><option value="conflict">Conflicting access records</option></select></label>
+</div>
+<div class="result" role="status" id="result"><code id="status"></code><p id="reason"></p><p id="next"></p></div>
+<noscript>Enable JavaScript to change the example. Evidence from Lab B alone leaves Lab A unverified.</noscript>
+<p class="note">Illustrative records only. Try switching the environment to VS Code in Lab A, then change the record to an explicit denial. This offline demo makes no live requests. H7 remains warning-only.</p>
+</section>
+<h2>Three possible outcomes</h2>
+<section class="outcomes" aria-label="Reliability report">
+<article><code>CONFIRMED</code><p>Applicable evidence supports the claim for the stated time and environment. Record those limits with the finding.</p></article>
+<article><code>REJECTED</code><p>Applicable evidence directly contradicts the claim. A stale or mismatched source alone cannot disprove it.</p></article>
+<article><code>UNVERIFIED</code><p>Evidence is missing, conflicting or unsuitable. Record the gap and what would settle it.</p></article>
+</section>
+<div class="references"><small>Design references</small><p><a href="https://firstdraftnews.org/wp-content/uploads/2019/10/Verifying_Online_Information_Digital_AW.pdf">First Draft · Five pillars of verification ↗</a><a href="https://aclanthology.org/2026.groundlm-1.54/">ContextTrace · Evidence-chain verification ↗</a></p>
+<p>This VADA example adapts location to the execution environment. It illustrates a conservative review of one record and does not run the ContextTrace package.</p></div>
+</main>
+<footer><a href="dragonfly-02-relevance.html">← Dragonfly 02 · Relevance</a><span>VADA · Virus-Attacked Dragonfly Algorithm</span></footer>
+<script>
+const get = id => document.getElementById(id);
+const checks = {
+  origin: 'trace the original record',
+  source: 'obtain an observation of actual access',
+  date: 'verify the timestamp and current permissions',
+  env: 'check Lab A with the target agent and identity',
+  motive: 'corroborate the account independently'
+};
+function review(){
+  const gaps = Object.keys(checks).filter(id => get(id).value !== 'ok').map(id => checks[id]);
+  const claim = get('claim').value;
+  if(claim === 'unclear') gaps.push('distinguish a timeout from a permission denial');
+  if(claim === 'conflict') gaps.push('reconcile the conflicting records');
+  const state = gaps.length ? 'UNVERIFIED' : claim === 'yes' ? 'CONFIRMED' : 'REJECTED';
+  get('status').textContent = state;
+  get('result').dataset.state = state;
+  get('reason').textContent = gaps.length
+    ? 'This evidence cannot settle access for the target session.'
+    : claim === 'yes' ? 'The matching record shows the required logs were returned.'
+    : 'The matching record shows an explicit denial for this identity.';
+  get('next').textContent = gaps.length ? 'Hunting focus · ' + gaps.join(' · ') : 'Report this result for Lab A at the stated time only.';
+}
+document.querySelectorAll('select').forEach(s=>s.addEventListener('change',review));
+get('reset').onclick=()=>{document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);review();};
+review();
+</script>
+</body></html>

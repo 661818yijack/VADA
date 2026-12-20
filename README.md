@@ -40,6 +40,25 @@ flowchart TD
     C -->|No| E["Return the relevance matrix"]
 ```
 
+## Dragonfly 03 · 时空蜻蜓
+
+**VADA 3.0 design** · [ChronoFly — Spacetime Dragonfly](dragonfly-03-chronofly.html) · Open the downloaded HTML file to try the offline H7 reliability review.
+
+Can we trust a finding at the specified time and in the target environment? ChronoFly checks claim support alongside five perspectives — provenance, source, date (时间), environment (空间) and motivation.
+
+```mermaid
+flowchart TD
+    A["01 · Prepare dated hypotheses and evidence"] --> B["02 · Review each claim"]
+    B -->|Supported| C["Confirmed"]
+    B -->|Disproved| D["Rejected"]
+    B -->|Uncertain and within budget| E["03 · Hunt for missing evidence"]
+    E -->|New evidence| B
+    E -->|No gain or out of time| F["Unverified"]
+    B -->|Uncertain and out of time| F
+```
+
+A mismatch alone leaves the claim unverified. Rejection requires applicable evidence that contradicts it.
+
 ## Scouting workflows
 
 | Workflow | What happens between the first and last scout |
