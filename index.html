@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dragonfly 01 · Sufficiency | VADA</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f32;--paper:#f6f5ed;--teal:#00685b;--line:#c9d2c7;--lime:#d8f67e}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header,footer{width:min(1120px,90%);margin:auto}
+header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{padding:20px 0;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line)}
+a{color:inherit;text-underline-offset:4px}
+nav{display:flex;gap:22px;font-size:14px}
+.brand{font:bold 21px monospace;letter-spacing:3px}
+.hero{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;padding:45px 0}
+small,.mono,code{font: bold 13px/1.5 ui-monospace,monospace;letter-spacing:1px}
+small,.mono{color:var(--teal);text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(48px,6.8vw,92px)/1.08 Georgia,serif;letter-spacing:-.045em}
+h1{margin:14px 0 20px}
+h2{font-size:clamp(32px,4vw,52px);margin-bottom:18px}
+.hero p{max-width:520px;font-size:19px}
+svg{width:100%;max-height:315px}
+.stages,.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line)}
+article{padding:26px;background:var(--paper)}
+h3{font-size:23px;margin:6px 0}
+article p{font-size:15px}
+article b{display:block;margin-top:15px;color:var(--teal);font-size:14px}
+.panel{margin:40px 0;padding:clamp(20px,4vw,48px);background:var(--ink);color:white;border-radius:16px}
+.panel small{color:var(--lime)}
+.panel h2{margin:8px 0}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:30px 0}
+input{width:100%;accent-color:var(--lime);cursor:pointer}
+select{display:block;padding:12px;width:100%;color:var(--ink);font:inherit;border-radius:6px;margin-top:8px}
+output{font:bold 20px monospace;color:var(--lime)}
+button{background:none;border:1px solid #98afa8;border-radius:40px;color:white;font:inherit;padding:5px 16px;cursor:pointer}
+button:hover{background:#315758}
+.result{padding:18px 20px;border-radius:9px;background:var(--lime);color:var(--ink)}
+.result code{font-size:18px;overflow-wrap:anywhere}
+.outcomes code{color:var(--teal);display:block;margin-bottom:12px}
+footer{font-size:14px;margin:14px auto}
+@media(max-width:720px){.stages,.outcomes,.hero,.inputs{grid-template-columns:1fr}.hero{padding:30px 0 10px}svg{height:190px}article{padding:20px 0}.inputs{gap:20px}nav{gap:14px}.hero p{font-size:17px}}
+</style>
+</head>
+<body>
+<header><span class="brand">VADA</span><nav><a href="#flow">Workflow</a><a href="#demo">Try a review</a><a href="https://github.com/661818yijack/VADA">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><small>VADA 3.0 &nbsp; / &nbsp; Dragonfly 01 &nbsp; / &nbsp; Design</small>
+<h1>When do we<br>know enough?</h1>
+<p>The Sufficiency Agent checks what we know, what the last hunt added and how much time remains. It sends only unanswered questions back for another hunt.</p></div>
+<svg viewBox="0 0 420 310" aria-hidden="true">
+<defs>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a8c0b3"/></pattern>
+<g id="pair" stroke="#07675c" stroke-width="1.5" fill="#a2d7c6" fill-opacity=".55">
+<path d="M207 123 Q180 89 66 53 C7 38 18 76 74 92 Q136 113 207 123Z"/>
+<path d="M207 128 Q99 103 61 121 C12 144 28 174 82 163 Q161 147 207 128Z"/>
+<path fill="none" d="M207 123L43 61M207 128L49 150M90 55L124 92L70 91M107 115L139 137L95 159M144 84L164 107L119 105M72 119L95 144L63 166"/>
+</g></defs>
+<circle cx="210" cy="151" r="142" fill="url(#dots)" stroke="#9bb9ac" stroke-dasharray="3 6"/>
+<circle cx="210" cy="151" r="102" fill="#e6f2c6"/>
+<g transform="rotate(24 210 151)">
+<use href="#pair"/><use href="#pair" transform="translate(420 0) scale(-1 1)"/>
+<g fill="#123d39"><path d="M202 130H218L213 282L210 292L207 282Z"/>
+<ellipse cx="210" cy="121" rx="13" ry="26"/><circle cx="201" cy="93" r="10"/><circle cx="219" cy="93" r="10"/></g>
+<path stroke="#ceef74" stroke-width="3" d="M205 154h10M205 170h10M205 186h10M206 202h8M206 218h8M207 234h6M207 250h6M208 266h4"/>
+</g></svg>
+</section>
+<section class="stages" id="flow" aria-label="Workflow">
+<article><small>01 / Once</small><h3>Preparation</h3><p>List the required facts and what evidence would answer each question. Record existing knowledge, prepare a checklist and start the budget clock at kickoff.</p><b>Next → Review</b></article>
+<article><small>02 / Before each hunt</small><h3>Review</h3><p>Check coverage, novelty and budget. Skip novelty on the first review because no hunt has finished yet. If any stop condition applies, report the evidence and gaps.</p><b>Stop or continue → Hunting</b></article>
+<article><small>03 / Only for gaps</small><h3>Hunting</h3><p>Request collection for the missing facts. Record the evaluated findings, sources and remaining gaps against each item. Compare with what was known before this round.</p><b>Return ↺ Review</b></article>
+</section>
+<section class="panel" id="demo">
+<div class="bar"><small>Interactive example · 20-minute budget</small><button id="reset" type="button">Reset</button></div>
+<h2>Try a sufficiency review</h2>
+<p>Adjust the evidence and time to see the next step. This example simulates one review. It runs no searches.</p>
+<div class="inputs">
+<div>
+<div class="bar"><label for="facts">Required facts covered</label><output id="count" for="facts"></output></div>
+<input id="facts" type="range" min="0" max="5" value="3">
+<div class="bar"><label for="time">Minutes elapsed</label><output id="clock" for="time"></output></div>
+<input id="time" type="range" min="0" max="20" value="8">
+</div>
+<label>Latest hunting round
+<select id="round"><option value="first">No completed hunt yet</option><option value="new" selected>Added material information</option><option value="same">Added nothing new</option></select></label>
+</div>
+<div class="result" role="status"><code id="status"></code><p id="reason"></p></div>
+<noscript>Enable JavaScript to try the controls. The stop rules appear below.</noscript>
+</section>
+<h2>Three reasons to stop</h2>
+<section class="outcomes" aria-label="Stop conditions">
+<article><code>SATISFIED</code><p>Every required item meets its evidence condition. This can happen before the first hunt.</p></article>
+<article><code>SATURATED</code><p>A completed hunt added no material information. Report any open gaps. Repeated wording or another copy of a source adds no new fact.</p></article>
+<article><code>BUDGET_EXHAUSTED</code><p>Stop immediately at the deadline, even during a hunt. Preserve partial findings and name what remains unknown. There is no minimum duration.</p></article>
+</section>
+</main>
+<footer><span>VADA · Virus-Attacked Dragonfly Algorithm</span><a href="https://github.com/661818yijack/VADA/blob/main/docs/runbook.md">VADA 1.0 and 2.0 runbook ↗</a></footer>
+<script>
+const el = id => document.getElementById(id);
+function review(){
+  const n = Number(el('facts').value), t = Number(el('time').value);
+  el('count').value = n + '/5';
+  el('clock').value = t + '/20';
+  const reasons = [];
+  if(n === 5) reasons.push('SATISFIED');
+  if(el('round').value === 'same') reasons.push('SATURATED');
+  if(t === 20) reasons.push('BUDGET_EXHAUSTED');
+  const gaps = (5-n) + (n === 4 ? ' unanswered question' : ' unanswered questions');
+  el('status').textContent = reasons.join(' + ') || 'CONTINUE';
+  el('reason').textContent = n === 5 ? 'Return the evidence. All five requirements are covered.' :
+    reasons.length ? 'Stop and report the evidence with ' + gaps + '.' :
+    'Send only the remaining ' + gaps + ' to Hunting, then review again.';
+}
+document.querySelectorAll('input,select').forEach(control=>control.addEventListener('input',review));
+el('reset').onclick = () => {el('facts').value=3; el('time').value=8; el('round').value='new'; review();};
+review();
+</script></body></html>

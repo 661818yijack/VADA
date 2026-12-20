@@ -4,6 +4,29 @@
 
 VADA scouts. It reports what the evidence supports, where it disagrees, what limits apply and what remains unknown. It does not choose an option, recommend a design, propose actions or plan implementation.
 
+## Dragonfly 01 · Sufficiency
+
+**VADA 3.0 design** · [Interactive homepage](index.html) · Download and open the HTML file in a browser to try the review controls offline.
+
+One agent checks three conditions. Preparation runs once. Review and Hunting form a loop.
+
+```mermaid
+flowchart TD
+    A["01 · Preparation"] --> B["02 · Review"]
+    B --> C{"Stop condition met?"}
+    C -->|No| D["03 · Hunt remaining gaps"]
+    D --> B
+    C -->|Yes| E["Report evidence and open gaps"]
+```
+
+- **Coverage** · Stop when all required facts are supported, even before the first hunt.
+- **Novelty** · Stop when a completed hunt adds no material information.
+- **Budget** · Stop immediately when time runs out, including during a hunt. The example uses 20 minutes as a maximum.
+
+Only coverage establishes sufficiency. The interactive example simulates the review logic. The Python checker below covers versions 1.0 and 2.0.
+
+## Scouting workflows
+
 | Workflow | What happens between the first and last scout |
 |---|---|
 | [1.0 · Original sequence](docs/runbook.md#vada-10) | A second agent repeats the broad search. Dragonfly repeats it too. The second agent then expands individual findings. |
