@@ -25,6 +25,21 @@ flowchart TD
 
 Only coverage establishes sufficiency. The interactive example simulates the review logic. The Python checker below covers versions 1.0 and 2.0.
 
+## Dragonfly 02 · Relevance
+
+**VADA 3.0 design** · [Dragonfly 02 — Relevance Agent](dragonfly-02-relevance.html) · Open the downloaded HTML file in a browser to explore the H7 relevance matrix.
+
+Each virus takes one question and reviews every finding. Score direct answers **2**, useful partial information **1** and unrelated findings **0**. A pending judgment **?** calls for missing context. The demo uses the highest completed score per row once all its questions are scored.
+
+```mermaid
+flowchart TD
+    A["01 · Prepare questions and findings"] --> B["02 · Review each question independently"]
+    B --> C{"Any uncertain pairs?"}
+    C -->|Yes| D["03 · Hunt for missing context"]
+    D --> B
+    C -->|No| E["Return the relevance matrix"]
+```
+
 ## Scouting workflows
 
 | Workflow | What happens between the first and last scout |
