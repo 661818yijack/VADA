@@ -1,0 +1,41 @@
+{
+  "input_sha256": "fdc3823b19e18f2082c9f72e913c9a846d3f6f88ef5c10bb6c1e8b4303cb2e56",
+  "version": "2.0",
+  "cycle": 1,
+  "elapsed_seconds": 480,
+  "completed": ["D1", "Yang", "Yin", "D2"],
+  "prior_seconds": 0,
+  "expansions": {
+    "Yin": [
+      {"seconds": 171, "covered": ["F1", "F2"]},
+      {"seconds": 151, "covered": ["F1", "F2"]}
+    ],
+    "Yang": [{"seconds": 310, "covered": ["F1", "F2"]}]
+  },
+  "sources": {
+    "S1": "notes.md, S1, May calendar Saturday row",
+    "S2": "notes.md, S2, returns card p. 1",
+    "S3": "notes.md, S3, access bulletin para. 2",
+    "S4": "notes.md, S4, erratum line 3"
+  },
+  "answers": {
+    "room": {
+      "state": "covered",
+      "facts": [
+        {"claim": "The room opens from 09:00 to 13:00 local time.", "refs": ["S1"], "limits": "Ordinary Saturdays in May 2026 only."}
+      ],
+      "gap": null
+    },
+    "slot": {
+      "state": "covered",
+      "facts": [
+        {"claim": "The street slot is available all day except during maintenance.", "refs": ["S2", "S3", "S4"], "limits": "The May erratum assigns the bulletin's 18:00 lock to the interior chute."}
+      ],
+      "gap": null
+    }
+  },
+  "audit": {
+    "search_protocol": true, "scope": true, "support": true,
+    "deduplicated": true, "contradictions_preserved": true, "evidence_only": true
+  }
+}

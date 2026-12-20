@@ -1,0 +1,17 @@
+{
+  "id": "harbor-01",
+  "question": "What hours are documented for Harbor Reading Room and its returns slot on ordinary Saturdays in May 2026?",
+  "exclude": ["holidays", "other branches", "travel advice"],
+  "topics": {
+    "room": {
+      "ask": "When is the reading room open?",
+      "requires": "A branch-specific schedule effective during the stated period with no unresolved conflicting hours."
+    },
+    "slot": {
+      "ask": "When is the external returns slot accessible?",
+      "requires": "A current branch statement about the external slot itself, with any access restrictions and no unresolved conflict."
+    }
+  },
+  "max_cycles": 1,
+  "budget_seconds": 900
+}

@@ -1,0 +1,40 @@
+{
+  "input_sha256": "fdc3823b19e18f2082c9f72e913c9a846d3f6f88ef5c10bb6c1e8b4303cb2e56",
+  "version": "1.0",
+  "cycle": 1,
+  "elapsed_seconds": 480,
+  "completed": ["A1", "B1", "A2", "B2", "A3"],
+  "prior_seconds": 0,
+  "expansions": {
+    "B2": [
+      {"seconds": 183, "covered": ["F1", "F2"]},
+      {"seconds": 128, "covered": ["F1", "F2"]}
+    ]
+  },
+  "sources": {
+    "S1": "notes.md, S1, May calendar Saturday row",
+    "S2": "notes.md, S2, returns card p. 1",
+    "S3": "notes.md, S3, access bulletin para. 2"
+  },
+  "answers": {
+    "room": {
+      "state": "covered",
+      "facts": [
+        {"claim": "The room opens from 09:00 to 13:00 local time.", "refs": ["S1"], "limits": "Ordinary Saturdays in May 2026 only."}
+      ],
+      "gap": null
+    },
+    "slot": {
+      "state": "conflict",
+      "facts": [
+        {"claim": "The card lists 24-hour street slot access.", "refs": ["S2"], "limits": "Excludes maintenance."},
+        {"claim": "The bulletin lists an 18:00 Saturday lock.", "refs": ["S3"], "limits": "Both documents cover May."}
+      ],
+      "gap": "The two May documents disagree about access after 18:00."
+    }
+  },
+  "audit": {
+    "search_protocol": true, "scope": true, "support": true,
+    "deduplicated": true, "contradictions_preserved": true, "evidence_only": true
+  }
+}
