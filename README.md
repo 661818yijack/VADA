@@ -40,24 +40,27 @@ flowchart TD
     C -->|No| E["Return the relevance matrix"]
 ```
 
-## Dragonfly 03 · 时空蜻蜓
+## Dragonfly 03 · 时空蜻蜓 · ChronoFly v2
 
-**VADA 3.0 design** · [ChronoFly — Spacetime Dragonfly](dragonfly-03-chronofly.html) · Open the downloaded HTML file to try the offline H7 reliability review.
+**VADA 3.0 design** · [ChronoFly v2 — Spacetime Dragonfly](dragonfly-03-chronofly.html) · Open the downloaded page to simulate the H7 reliability review offline.
 
-Can we trust a finding at the specified time and in the target environment? ChronoFly checks claim support alongside five perspectives — provenance, source, date (时间), environment (空间) and motivation.
+1. **Source verification** — Check time (时间) and environment (空间) first. Then assess provenance, authority and motivation.
+2. **Evidence verification** — Test claim support, citation alignment and contradictions before deciding whether to abstain.
 
 ```mermaid
 flowchart TD
-    A["01 · Prepare dated hypotheses and evidence"] --> B["02 · Review each claim"]
-    B -->|Supported| C["Confirmed"]
-    B -->|Disproved| D["Rejected"]
-    B -->|Uncertain and within budget| E["03 · Hunt for missing evidence"]
-    E -->|New evidence| B
-    E -->|No gain or out of time| F["Unverified"]
-    B -->|Uncertain and out of time| F
+    A["01 · Preparation"] --> B["02 · Review time and environment"]
+    B -->|Applicable| C["Review source"]
+    C -->|Passed| D["Review evidence and assess abstention"]
+    D -->|Decisive| E["Confirmed or rejected"]
+    B & C & D -->|Unresolved| F{"Budget left?"}
+    F -->|Yes| G["03 · Targeted hunt"]
+    G -->|New evidence in time| B
+    F -->|No| H["Unverified"]
+    G -->|No gain or time expired| H
 ```
 
-A mismatch alone leaves the claim unverified. Rejection requires applicable evidence that contradicts it.
+A mismatch alone leaves the claim unresolved. Rejection requires applicable evidence that contradicts it.
 
 ## Scouting workflows
 
