@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dragonfly 03 — Context Reliability | VADA 3.0</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f32;--paper:#f6f5ed;--teal:#00685b;--line:#c9d2c7;--lime:#d8f67e}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header,footer{width:min(1120px,90%);margin:auto}
+header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{padding:20px 0;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line)}
+a{color:inherit;text-underline-offset:4px}
+nav{font-size:14px}
+.brand{font:bold 21px monospace;letter-spacing:3px}
+.hero{display:grid;align-items:center}
+small,.mono,code{font: bold 13px/1.5 ui-monospace,monospace;letter-spacing:1px}
+small,.mono{color:var(--teal);text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(48px,6.8vw,92px)/1.08 Georgia,serif;letter-spacing:-.045em}
+h2{font-size:clamp(32px,4vw,52px);margin-bottom:18px}
+svg{width:100%}
+.stages,.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line)}
+article{padding:26px;background:var(--paper)}
+h3{font-size:23px;margin:6px 0}
+article p{font-size:15px}
+article b{display:block;margin-top:15px;color:var(--teal);font-size:14px}
+.panel{margin:40px 0;padding:clamp(20px,4vw,48px);background:var(--ink);color:white;border-radius:16px}
+.panel small{color:var(--lime)}
+.panel h2{margin:8px 0}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:30px 0}
+input{width:100%;accent-color:var(--lime);cursor:pointer}
+select{display:block;padding:12px;width:100%;color:var(--ink);font:inherit;border-radius:6px;margin-top:8px}
+output{font:bold 20px monospace;color:var(--lime)}
+button{background:none;border:1px solid #98afa8;border-radius:40px;color:white;font:inherit;padding:5px 16px;cursor:pointer}
+button:hover{background:#315758}
+.result{padding:18px 20px;border-radius:9px;background:var(--lime);color:var(--ink)}
+.result code{font-size:18px;overflow-wrap:anywhere}
+.outcomes code{color:var(--teal);display:block;margin-bottom:12px}
+footer{font-size:14px;margin:14px auto}
+@media(max-width:720px){.stages,.outcomes,.hero,.inputs{grid-template-columns:1fr}.inputs{gap:20px}}
+
+.panel .claim{margin-top:18px;padding-left:16px;border-left:3px solid var(--lime);font-size:19px}
+.inputs{gap:16px 22px;margin:22px 0}
+label{min-width:0;font-weight:600}
+select{font-size:15px;font-weight:400;background:#fff;border:0}
+.note{margin-top:14px;color:#d1e4df;font-size:14px}
+.result[data-state="UNVERIFIED"]{background:#ffedc8}
+.result[data-state="REJECTED"]{background:#ffd0bc}
+#reason{margin:6px 0}
+#next{font-weight:600}
+.references{margin-top:26px;font-size:14px}
+.references a{display:inline-block;margin:4px 12px 4px 0}
+@media(max-width:720px){.panel{padding:18px 14px}select{font-size:16px;padding:10px 5px}.inputs{gap:16px}}
+figure{margin:42px auto 0}
+.map{max-width:860px;margin:24px auto;display:grid;grid-template-columns:1.65fr 1fr;gap:0 24px;text-align:center;align-items:center;font-size:15px}
+.node{padding:12px;background:#e5eddc;border-radius:9px}
+.node b,.node span{display:block}
+.node b{color:var(--teal)}
+.arrow{color:var(--teal);font-weight:700;padding:6px 0}
+.hunt{background:#ffedc8;border:1px solid #d6b36e;grid-column:2;grid-row:3/8;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.end{background:var(--ink);color:white;font-weight:600}
+fieldset{border:0;margin:24px 0;padding:0;min-width:0}
+legend{padding:0 0 6px;color:var(--lime);font-size:19px;font-weight:650}
+.inputs{margin:10px 0}
+label{font-size:15px}
+select:disabled{opacity:.66}
+#assessment{margin:16px 0 0;border-top:1px solid #628783;padding-top:14px}
+#hunt{margin-top:18px}
+#hunt button{margin:8px 6px 0 0;padding:8px 15px}
+#hunt button:first-of-type{background:var(--lime);color:var(--ink)}
+@media(max-width:640px){.map{font-size:13px;grid-template-columns:1.25fr 1fr;gap:0 6px}.node{padding:9px 5px;overflow-wrap:anywhere}.panel{padding:18px 12px}select{font-size:14px}}
+
+/* Shared context workflow */
+html{scroll-padding-top:16px}
+header{gap:12px}
+.brand,nav a,.actions a:first-child{text-decoration:none}
+.brand span{color:var(--teal);font-size:15px}
+nav{display:flex;gap:6px;flex-wrap:wrap;font-weight:600}
+nav a{padding:9px 12px;border-radius:6px}
+nav a span{font:600 12px ui-monospace,monospace;margin-right:4px;color:var(--teal)}
+nav a[aria-current]{color:#fff;background:var(--ink)}
+nav a[aria-current] span{color:var(--lime)}
+nav a:hover:not([aria-current]){background:#e3edde}
+:focus-visible{outline:3px solid #bf650d;outline-offset:4px}
+.panel :focus-visible{outline-color:#ffc885}
+.hero{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:18px;padding:46px 0}
+.hero h1{font-size:clamp(60px,7vw,92px);line-height:.98;margin:14px 0 18px;letter-spacing:-.052em}
+.hero h1 span{display:block;color:var(--teal)}
+.hero p{max-width:540px;line-height:1.48;font-size:18px}
+.hero .alias{font-weight:650;color:var(--teal);font-size:19px;margin:0 0 10px}
+.alias span{font-family:"Noto Serif CJK SC",serif;letter-spacing:.12em}
+.actions{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:24px;font-size:15px;font-weight:600}
+.actions a:first-child{background:var(--teal);color:white;padding:11px 18px;border-radius:28px}
+.actions a:first-child:hover{background:var(--ink)}
+.hero svg{max-height:340px}
+.stages article,.outcomes article{min-width:0}
+.stages{margin-top:0}
+.outcomes code{overflow-wrap:anywhere}
+.handoff{border-block:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0;margin-top:36px}
+.handoff p{max-width:640px;margin-top:6px}
+.handoff a{font-weight:650;color:var(--teal);font-size:15px}
+footer code{letter-spacing:0;color:var(--teal)}
+@media(max-width:860px){
+ header{padding:15px 0}nav{gap:3px}nav a{padding:8px}
+ .handoff{display:grid;gap:12px}
+ .stages article,.outcomes article{padding:22px 14px}
+}
+@media(max-width:720px){
+ header{display:grid;grid-template-columns:1fr}
+ nav{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ nav a{font-size:14px;padding:8px 6px;background:#e8ecdf}
+ .hero{grid-template-columns:1fr;gap:6px;padding:28px 0 12px}
+ .hero h1{font-size:clamp(47px,13vw,72px)}
+ .hero p{font-size:16px}.hero svg{height:180px}
+ .actions{gap:14px;font-size:14px;margin-top:18px}
+ .stages article,.outcomes article{padding:20px 0}
+ .actions a:first-child{padding:10px 13px}
+  footer{gap:12px;flex-wrap:wrap}
+}
+@media(max-width:365px){.actions{font-size:13px;gap:10px}nav a{font-size:13px}.actions a:first-child{padding:10px}}
+</style>
+</head>
+<body>
+<header id="top">
+<a class="brand" href="https://github.com/661818yijack/VADA" aria-label="VADA on GitHub">VADA<span> ↗</span></a>
+<nav aria-label="Context workflow">
+<a href="dragonfly-04-context-discovery.html" aria-label="Dragonfly 04 — Context Discovery"><span>04</span> Discovery</a>
+<a href="dragonfly-03-context-reliability.html" aria-current="page" aria-label="Dragonfly 03 — Context Reliability"><span>03</span> Reliability</a>
+<a href="dragonfly-02-context-relevance.html" aria-label="Dragonfly 02 — Context Relevance"><span>02</span> Relevance</a>
+<a href="dragonfly-01-context-sufficiency.html" aria-label="Dragonfly 01 — Context Sufficiency"><span>01</span> Sufficiency</a>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<small>VADA 3.0 &nbsp; / &nbsp; Dragonfly 03</small>
+<h1>Context <span>Reliability</span></h1>
+<p class="alias">ChronoFly v2 &nbsp;·&nbsp; <span lang="zh-Hans">时空蜻蜓</span></p>
+<p>Can we trust this finding here and now? Check the time and execution environment first. Then trace the source and test what the evidence supports.</p>
+<div class="actions"><a href="#demo">Try the H7 example ↓</a><a href="#flow">View workflow</a></div>
+</div>
+<svg viewBox="0 -34 420 350" aria-hidden="true">
+<defs>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a8c0b3"/></pattern>
+<g id="pair" stroke="#07675c" stroke-width="1.5" fill="#a2d7c6" fill-opacity=".55">
+<path d="M207 123 Q180 89 66 53 C7 38 18 76 74 92 Q136 113 207 123Z"/>
+<path d="M207 128 Q99 103 61 121 C12 144 28 174 82 163 Q161 147 207 128Z"/>
+<path fill="none" d="M207 123L43 61M207 128L49 150M90 55L124 92L70 91M107 115L139 137L95 159M144 84L164 107L119 105M72 119L95 144L63 166"/>
+</g></defs>
+<circle cx="210" cy="151" r="142" fill="url(#dots)" stroke="#9bb9ac" stroke-dasharray="3 6"/>
+<circle cx="210" cy="151" r="102" fill="#e6f2c6"/>
+<g stroke="#477f74"><path transform="rotate(0 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(6 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(12 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(18 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(24 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(30 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(36 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(42 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(48 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(54 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(60 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(66 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(72 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(78 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(84 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(90 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(96 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(102 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(108 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(114 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(120 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(126 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(132 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(138 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(144 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(150 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(156 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(162 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(168 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(174 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(180 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(186 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(192 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(198 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(204 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(210 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(216 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(222 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(228 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(234 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(240 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(246 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(252 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(258 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(264 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(270 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(276 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(282 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(288 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(294 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(300 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(306 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(312 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(318 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(324 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(330 210 151)" d="M210 18v12" stroke-width="2"/><path transform="rotate(336 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(342 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(348 210 151)" d="M210 18v4" stroke-width="1"/><path transform="rotate(354 210 151)" d="M210 18v4" stroke-width="1"/></g>
+<g transform="rotate(24 210 151)">
+<use href="#pair"/><use href="#pair" transform="translate(420 0) scale(-1 1)"/>
+<g fill="#123d39"><path d="M202 130H218L213 282L210 292L207 282Z"/>
+<ellipse cx="210" cy="121" rx="13" ry="26"/><circle cx="201" cy="93" r="10"/><circle cx="219" cy="93" r="10"/></g>
+<path stroke="#ceef74" stroke-width="3" d="M205 154h10M205 170h10M205 186h10M206 202h8M206 218h8M207 234h6M207 250h6M208 266h4"/>
+</g></svg>
+</section>
+<section class="stages" id="flow" aria-label="Workflow">
+<article><small>01 / Once</small><h3>Preparation</h3><p>Record the objective, evaluation time and target environment. List each hypothesis with its evidence. Set the investigation budget and prepare the nine checks.</p><b>Next → Review</b></article>
+<article><small>02 / Each finding</small><h3>Review</h3><p>Start with time and environment. Verify the source, then test the claim against the cited passage and any contrary evidence. Decide whether to withhold judgment.</p><b>Decide or investigate a gap</b></article>
+<article><small>03 / Only for gaps</small><h3>Hunting</h3><p>Trace a disputed source, check for updates or seek a matching observation. Restart at the time check for each new record. If the hunt yields nothing new or time runs out, report what remains unknown.</p><b>Return ↺ Review</b></article>
+</section>
+
+<figure aria-labelledby="maptitle">
+<small>Workflow · Nine checks in two layers</small>
+<h2 id="maptitle">When does a finding hold?</h2>
+<div class="map">
+<div class="node"><b>01 · Preparation</b>Set the time, environment and budget</div><div></div>
+<div class="arrow">↓ 02 · Review</div><div class="arrow">New evidence ↙ restart at V01</div>
+<div class="node"><b>Layer 1 · Source verification</b>V01 时间 Time → V02 空间 Environment</div>
+<div class="node hunt"><b>03 · Hunting</b><span>Any unresolved check leads here</span><span>↑ New evidence within budget returns to V01</span><span>↓ No new evidence or time expired</span></div>
+<div class="arrow">↓ Applicable</div>
+<div class="node">V03 Provenance · V04 Authority · V05 Motivation</div>
+<div class="arrow">↓ Source checks passed</div>
+<div class="node"><b>Layer 2 · Evidence verification</b>V06 Claim support · V07 Citation alignment · V08 Contradiction</div>
+<div class="arrow">↓ V09 · Can we reach a judgment?</div><div class="arrow">↓</div>
+<div class="node end">Confirmed or rejected</div><div class="node end">Unverified</div>
+</div>
+<figcaption>When a check remains unresolved, hunt only for the missing evidence. If the budget has already expired, report the gap immediately.</figcaption>
+</figure>
+<section class="panel" id="demo">
+<div class="bar"><small>Interactive H7 review · v2</small><button id="reset" type="button">Reset</button></div>
+<h2>Can this agent read the logs?</h2>
+<p>Target session · VS Code Agent Mode in Lab A, 20 December 2026 at 10:00 MYT, using the LabOps identity and its current permissions.</p>
+<p class="claim">“The LabOps agent can read the required connector logs for H7 in this session.”</p>
+<fieldset><legend>Layer 1 · Source verification</legend>
+<p>Check time first, then the execution environment. Both must match before the remaining checks can proceed.</p>
+<div class="inputs">
+<label>V01 · 时间 · Time<select id="date"><option value="ok">Current session · 10:00 MYT</option><option value="gap">Before permissions changed</option><option value="unknown">No timestamp</option></select></label><label>V02 · 空间 · Environment<select id="env"><option value="other">Claude Code · Lab B</option><option value="ok">VS Code · Lab A · same identity</option><option value="gap">VS Code · different identity</option></select></label><label>V03 · Provenance<select id="origin"><option value="ok">Original run record</option><option value="gap">Untraceable excerpt</option></select></label><label>V04 · Authority<select id="source"><option value="ok">Runtime access record</option><option value="gap">General product manual</option></select></label><label>V05 · Motivation<select id="motive"><option value="ok">Routine audit</option><option value="gap">Selective reporting suspected</option></select></label>
+</div></fieldset>
+<fieldset id="layer2"><legend>Layer 2 · Evidence verification</legend>
+<p>Compare the observation with the claim, verify the exact citation and check for contrary evidence.</p>
+<div class="inputs">
+<label>V06 · Claim support<select id="claim"><option value="yes">Required logs returned</option><option value="no">Access explicitly denied</option><option value="unclear">Request timed out</option></select></label>
+<label>V07 · Citation alignment<select id="cite"><option value="ok">Exact entry cited</option><option value="wrong">Different operation cited</option><option value="none">Citation missing</option></select></label>
+<label>V08 · Contradiction<select id="counter"><option value="ok">No conflicting evidence found</option><option value="conflict">Equally valid records disagree</option><option value="unknown">Not checked yet</option></select></label>
+</div>
+<p id="assessment">V09 · Abstention assessment</p></fieldset>
+<div class="result" role="status" id="result"><code id="status"></code><p id="reason"></p><p id="next"></p></div>
+<div id="hunt" hidden><b>Simulate the hunt outcome</b><br>
+<button id="retry">Review new evidence ↺</button><button id="none">Nothing new</button><button id="expired">Budget exhausted</button>
+<p class="note">New evidence loads a matching Lab A record for another review from V01. Change its fields to explore other outcomes.</p></div>
+<noscript>Enable JavaScript to try the review. Evidence from Lab B alone leaves Lab A unverified.</noscript>
+<p class="note">Illustrative records only. This simulation makes no live requests. H7 remains warning-only.</p>
+</section>
+<h2>Three possible outcomes</h2>
+<section class="outcomes" aria-label="Reliability report">
+<article><code>CONFIRMED</code><p>Applicable evidence supports the claim for the stated time and environment. Record those limits with the finding.</p></article>
+<article><code>REJECTED</code><p>Applicable evidence directly contradicts the claim. A stale or mismatched source alone cannot disprove it.</p></article>
+<article><code>UNVERIFIED</code><p>Evidence is missing, conflicting or unsuitable. Record the gap and what would settle it.</p></article>
+</section>
+<div class="references"><small>Design references</small><p><a href="https://firstdraftnews.org/wp-content/uploads/2019/10/Verifying_Online_Information_Digital_AW.pdf">First Draft · Five pillars of verification ↗</a><a href="https://aclanthology.org/2026.groundlm-1.54/">ContextTrace · Evidence-chain verification ↗</a></p>
+<p>ChronoFly adapts the location check to the execution environment. This offline example illustrates a review of one record without running the ContextTrace package.</p></div>
+<section class="handoff" aria-label="Handoff">
+<div><small>Context Reliability &nbsp; / &nbsp; Output</small><p>Pass each finding to Context Relevance with its source, verification outcome, time and environment. Keep contrary evidence and unresolved gaps visible.</p></div>
+<a href="dragonfly-02-context-relevance.html">Next · Dragonfly 02 — Context Relevance →</a>
+</section>
+</main>
+<footer><code>ejj-context-reliability</code><a href="#top">Back to top ↑</a><a href="https://github.com/661818yijack/VADA">VADA on GitHub ↗</a></footer>
+<script>
+const get = id => document.getElementById(id);
+const fields = [...document.querySelectorAll('select')];
+const questions = {
+  date: 'obtain evidence valid at 10:00 MYT after the latest permission change',
+  env: 'check the LabOps identity in VS Code Agent Mode in Lab A',
+  origin: 'trace the excerpt to the original run',
+  source: 'obtain a runtime access record',
+  motive: 'seek independent corroboration',
+  claim: 'distinguish a timeout from an explicit denial',
+  cite: 'locate the exact entry for this operation',
+  counter: 'check and reconcile any conflicting records'
+};
+function review(stop=''){
+  const timeOK = get('date').value === 'ok';
+  get('env').disabled = !timeOK;
+  const applicable = timeOK && get('env').value === 'ok';
+  const sources = ['origin','source','motive'];
+  sources.forEach(id => get(id).disabled = !applicable);
+  const missing = ids => ids.filter(id => get(id).value !== 'ok');
+  const sourceGaps = missing(sources);
+  const ready = applicable && !sourceGaps.length;
+  get('layer2').disabled = !ready;
+  const gaps = !timeOK ? ['date'] : !applicable ? ['env'] : !ready ? sourceGaps : missing(['cite','counter']);
+  const claim = get('claim').value;
+  if(ready && claim === 'unclear') gaps.unshift('claim');
+  const unresolved = gaps.length > 0;
+  const state = unresolved ? (stop ? 'UNVERIFIED' : 'HUNTING') : claim === 'yes' ? 'CONFIRMED' : 'REJECTED';
+  get('assessment').textContent = 'V09 · Abstention assessment — ' + (!ready ? 'Waiting for Layer 1.' :
+    unresolved ? 'Withhold judgment until the evidence gap is resolved.' : 'A judgment is supported for this session.');
+  get('status').textContent = state;
+  get('result').dataset.state = unresolved ? 'UNVERIFIED' : state;
+  get('reason').textContent = unresolved ? stop || 'The available evidence cannot settle this claim yet.' :
+    claim === 'yes' ? 'The cited record shows the required logs were returned.' :
+    'The cited record explicitly denies access to this identity.';
+  get('next').textContent = unresolved ? (stop ? 'Remaining gap · ' : 'Hunting focus · ') +
+    gaps.map(id=>questions[id]).join(' · ') : 'Report this result for Lab A at the stated time only.';
+  get('hunt').hidden = !unresolved || Boolean(stop);
+}
+fields.forEach(s=>s.addEventListener('change',()=>review()));
+function loadExample(matching){
+  fields.forEach(s=>s.selectedIndex=0);
+  if(matching) get('env').value='ok';
+  review();
+}
+get('reset').onclick=()=>loadExample(false);
+get('retry').onclick=()=>{loadExample(true);get('date').focus();};
+get('none').onclick=()=>review('The hunt yielded no new material evidence.');
+get('expired').onclick=()=>review('The investigation budget expired.');
+review();
+</script>
+</body></html>

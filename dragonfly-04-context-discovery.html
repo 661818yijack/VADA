@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dragonfly 04 — Context Discovery | VADA 3.0</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f32;--paper:#f6f5ed;--teal:#00685b;--line:#c9d2c7;--lime:#d8f67e}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header,footer{width:min(1120px,90%);margin:auto}
+header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{padding:20px 0;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line)}
+a{color:inherit;text-underline-offset:4px}
+nav{font-size:14px}
+.brand{font:bold 21px monospace;letter-spacing:3px}
+.hero{display:grid;align-items:center}
+small,.mono,code{font: bold 13px/1.5 ui-monospace,monospace;letter-spacing:1px}
+small,.mono{color:var(--teal);text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(48px,6.8vw,92px)/1.08 Georgia,serif;letter-spacing:-.045em}
+h2{font-size:clamp(32px,4vw,52px);margin-bottom:18px}
+svg{width:100%}
+.stages,.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line)}
+article{padding:26px;background:var(--paper)}
+h3{font-size:23px;margin:6px 0}
+article p{font-size:15px}
+article b{display:block;margin-top:15px;color:var(--teal);font-size:14px}
+.panel{margin:40px 0;padding:clamp(20px,4vw,48px);background:var(--ink);color:white;border-radius:16px}
+.panel small{color:var(--lime)}
+.panel h2{margin:8px 0}
+
+button{background:none;border:1px solid #98afa8;border-radius:40px;color:white;font:inherit;padding:7px 16px;cursor:pointer}
+button:hover{background:#315758}
+button:disabled{cursor:default;opacity:.6}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #509eff;outline-offset:4px}
+.outcomes code{color:var(--teal);display:block;margin-bottom:12px}
+footer{font-size:14px;margin:14px auto}
+figure{margin:42px auto 0}
+.map{max-width:860px;margin:24px auto;display:grid;grid-template-columns:1.5fr 1fr;gap:0 24px;text-align:center;align-items:center;font-size:15px}
+.node{padding:14px;background:#e5eddc;border-radius:9px}
+.node b,.node span{display:block}
+.node b{color:var(--teal)}
+.arrow{color:var(--teal);font-weight:700;padding:7px 0}
+.hunt{background:#ffedc8;border:1px solid #d6b36e;grid-column:2;grid-row:3/8;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.end{background:var(--ink);color:white;font-weight:600}
+.note{margin-top:14px;color:#d1e4df;font-size:14px}
+.demo-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;margin-top:24px;align-items:start}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+select{font:inherit;padding:7px 10px;border:0;border-radius:6px;background:#fff;color:var(--ink)}
+#read{background:var(--lime);color:var(--ink);border:none;font-weight:600}
+#inventory{margin:0;padding:0;list-style:none}
+#inventory li{padding:14px 0;border-top:1px solid #54726d;font-size:15px}
+#inventory b{color:var(--lime);display:block;margin-bottom:3px}
+#inventory li[data-gap] b{color:#ffdfa0}
+#inventory span{display:block;color:#c8ddd5;font-size:13px;margin-top:4px}
+.result{padding:18px 20px;border-radius:9px;background:var(--lime);color:var(--ink);margin-block:16px}
+.result code{font-size:17px}
+.result[data-partial]{background:#ffedc8}
+#reason{margin:6px 0}
+#next{font-weight:600}
+.references{margin-top:26px;font-size:14px}
+.references a{display:inline-block;margin:4px 12px 4px 0}
+@media(max-width:720px){
+.stages,.outcomes,.hero,.demo-grid{grid-template-columns:1fr}
+.demo-grid{gap:18px}
+
+
+
+
+
+.panel{padding:18px 14px}
+.map{font-size:13px;grid-template-columns:1.25fr 1fr;gap:0 6px}
+.node{padding:9px 5px;overflow-wrap:anywhere}
+.result{padding:14px}
+}
+
+/* Shared context workflow */
+html{scroll-padding-top:16px}
+header{gap:12px}
+.brand,nav a,.actions a:first-child{text-decoration:none}
+.brand span{color:var(--teal);font-size:15px}
+nav{display:flex;gap:6px;flex-wrap:wrap;font-weight:600}
+nav a{padding:9px 12px;border-radius:6px}
+nav a span{font:600 12px ui-monospace,monospace;margin-right:4px;color:var(--teal)}
+nav a[aria-current]{color:#fff;background:var(--ink)}
+nav a[aria-current] span{color:var(--lime)}
+nav a:hover:not([aria-current]){background:#e3edde}
+:focus-visible{outline:3px solid #bf650d;outline-offset:4px}
+.panel :focus-visible{outline-color:#ffc885}
+.hero{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:18px;padding:46px 0}
+.hero h1{font-size:clamp(60px,7vw,92px);line-height:.98;margin:14px 0 18px;letter-spacing:-.052em}
+.hero h1 span{display:block;color:var(--teal)}
+.hero p{max-width:540px;line-height:1.48;font-size:18px}
+.hero .alias{font-weight:650;color:var(--teal);font-size:19px;margin:0 0 10px}
+.alias span{font-family:"Noto Serif CJK SC",serif;letter-spacing:.12em}
+.actions{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:24px;font-size:15px;font-weight:600}
+.actions a:first-child{background:var(--teal);color:white;padding:11px 18px;border-radius:28px}
+.actions a:first-child:hover{background:var(--ink)}
+.hero svg{max-height:340px}
+.stages article,.outcomes article{min-width:0}
+.stages{margin-top:0}
+.outcomes code{overflow-wrap:anywhere}
+.handoff{border-block:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0;margin-top:36px}
+.handoff p{max-width:640px;margin-top:6px}
+.handoff a{font-weight:650;color:var(--teal);font-size:15px}
+footer code{letter-spacing:0;color:var(--teal)}
+@media(max-width:860px){
+ header{padding:15px 0}nav{gap:3px}nav a{padding:8px}
+ .handoff{display:grid;gap:12px}
+ .stages article,.outcomes article{padding:22px 14px}
+}
+@media(max-width:720px){
+ header{display:grid;grid-template-columns:1fr}
+ nav{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ nav a{font-size:14px;padding:8px 6px;background:#e8ecdf}
+ .hero{grid-template-columns:1fr;gap:6px;padding:28px 0 12px}
+ .hero h1{font-size:clamp(47px,13vw,72px)}
+ .hero p{font-size:16px}.hero svg{height:180px}
+ .actions{gap:14px;font-size:14px;margin-top:18px}
+ .stages article,.outcomes article{padding:20px 0}
+ .actions a:first-child{padding:10px 13px}
+  footer{gap:12px;flex-wrap:wrap}
+}
+@media(max-width:365px){.actions{font-size:13px;gap:10px}nav a{font-size:13px}.actions a:first-child{padding:10px}}
+</style>
+</head>
+<body>
+<header id="top">
+<a class="brand" href="https://github.com/661818yijack/VADA" aria-label="VADA on GitHub">VADA<span> ↗</span></a>
+<nav aria-label="Context workflow">
+<a href="dragonfly-04-context-discovery.html" aria-current="page" aria-label="Dragonfly 04 — Context Discovery"><span>04</span> Discovery</a>
+<a href="dragonfly-03-context-reliability.html" aria-label="Dragonfly 03 — Context Reliability"><span>03</span> Reliability</a>
+<a href="dragonfly-02-context-relevance.html" aria-label="Dragonfly 02 — Context Relevance"><span>02</span> Relevance</a>
+<a href="dragonfly-01-context-sufficiency.html" aria-label="Dragonfly 01 — Context Sufficiency"><span>01</span> Sufficiency</a>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<small>VADA 3.0 &nbsp; / &nbsp; Dragonfly 04</small>
+<h1>Context <span>Discovery</span></h1>
+
+<p>What do we already have? Read the supplied conversation, files and repository. List what each source says, where it came from and what you couldn’t retrieve.</p>
+<div class="actions"><a href="#demo">Try the H7 example ↓</a><a href="#flow">View workflow</a></div>
+</div>
+<svg viewBox="0 -34 420 350" aria-hidden="true">
+<defs>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a8c0b3"/></pattern>
+<g id="pair" stroke="#07675c" stroke-width="1.5" fill="#a2d7c6" fill-opacity=".55">
+<path d="M207 123 Q180 89 66 53 C7 38 18 76 74 92 Q136 113 207 123Z"/>
+<path d="M207 128 Q99 103 61 121 C12 144 28 174 82 163 Q161 147 207 128Z"/>
+<path fill="none" d="M207 123L43 61M207 128L49 150M90 55L124 92L70 91M107 115L139 137L95 159M144 84L164 107L119 105M72 119L95 144L63 166"/>
+</g></defs>
+<circle cx="210" cy="151" r="142" fill="url(#dots)" stroke="#9bb9ac" stroke-dasharray="3 6"/>
+<circle cx="210" cy="151" r="102" fill="#e6f2c6"/>
+
+<g transform="rotate(-10 210 151)" stroke="#477f74" stroke-width="2">
+<path d="M139 61h140v180H139z" fill="#c3dfcd" transform="rotate(-8 210 151)"/>
+<path d="M139 61h108l32 32v148H139z" fill="#faf9f1"/>
+<path d="M247 61v32h32M159 93h68M159 115h97M159 137h97M159 159h77M159 181h91M159 203h65" fill="none"/>
+</g>
+<g stroke="#07675c"><circle cx="210" cy="151" r="118" fill="#c6edbc" fill-opacity=".4" stroke-width="5"/>
+<path d="M296 237l46 46" stroke-width="13" stroke-linecap="round"/></g>
+<g transform="rotate(-19 210 151)">
+<use href="#pair"/><use href="#pair" transform="translate(420 0) scale(-1 1)"/>
+<g fill="#123d39"><path d="M202 130H218L213 282L210 292L207 282Z"/>
+<ellipse cx="210" cy="121" rx="13" ry="26"/><circle cx="201" cy="93" r="10"/><circle cx="219" cy="93" r="10"/></g>
+<path stroke="#ceef74" stroke-width="3" d="M205 154h10M205 170h10M205 186h10M206 202h8M206 218h8M207 234h6M207 250h6M208 266h4"/>
+</g></svg>
+</section>
+<section class="stages" id="flow" aria-label="Workflow">
+<article><small>01 / Once</small><h3>Preparation</h3><p>Set the question, permitted sources and remaining lookup budget. Collect the request, corrections and project goal (L0). Read the named requirements, code or tests (L1).</p><b>Start an inventory</b></article>
+<article><small>02 / Each pass</small><h3>Review</h3><p>Check the inventory for overlooked sources, missing details and unresolved references. Keep the original wording beside later corrections. Label proposals separately.</p><b>Identify the next missing item</b></article>
+<article><small>03 / Only for gaps</small><h3>Hunting</h3><p>Read the missing passage or follow a local reference (L2). Record each attempt, including failures. Continue with other accessible leads when a source is unavailable.</p><b>Update the inventory ↺ Review</b></article>
+</section>
+<figure aria-labelledby="maptitle">
+<small>Workflow · Three review viruses</small>
+<h2 id="maptitle">What did we miss?</h2>
+<div class="map">
+<div class="node"><b>01 · Preparation</b>List sources and extract the first records</div><div></div>
+<div class="arrow">↓ 02 · Review</div><div class="arrow">New evidence ↙ review again</div>
+<div class="node"><b>V01 · Source coverage</b>Did we inspect each supplied source in scope?</div>
+<div class="node hunt"><b>03 · Hunting</b><span>Follow a gap from any check</span><span>↑ Add new material and its source</span><span>↓ No new leads or budget exhausted</span></div>
+<div class="arrow">↓</div>
+<div class="node"><b>V02 · Extraction</b>Did we capture the exact rules, exceptions and corrections?</div>
+<div class="arrow">↓</div>
+<div class="node"><b>V03 · Dependencies</b>Did we follow the references within scope?</div>
+<div class="arrow">↓ No open collection gaps</div><div class="arrow">↓ Gaps remain</div>
+<div class="node end">Return the inventory</div><div class="node end">Return the inventory with gaps</div>
+</div>
+<figcaption>Each lookup uses the same budget. Skip unchanged retries. When a reference is missing, preserve the attempted lookup and the unanswered question.</figcaption>
+</figure>
+<section class="panel" id="demo">
+<div class="bar"><small>Interactive H7 collection</small><button id="reset" type="button">Reset</button></div>
+<h2>What did we learn about repeat submissions?</h2>
+<p>Start with the owner’s decision and the acceptance cases. Follow the three checks to recover the earlier wording and trace a missing reference.</p>
+<div class="demo-grid">
+<div>
+<div class="controls"><label for="budget">Lookups left at start</label>
+<select id="budget"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option></select></div>
+<div class="result" role="status" id="result"><code id="status"></code><p id="reason"></p><p id="next"></p></div>
+<button id="read" type="button">Read the H7 requirements</button>
+<p class="note">This offline example replays a small set of project notes. Each lookup consumes one unit of budget. Reset to try another budget.</p>
+</div>
+<div><h3>Collected records</h3>
+<ul id="inventory" aria-live="polite">
+<li><b>Owner decision · Warning only</b>H7 warns about prior traces even during deliberate duplicate testing. It never asks for approval, blocks submission or submits a file.<span>Owner correction · W1 v3, scope 01 and case A12</span></li>
+<li><b>Proposal · Match plus gap</b>Keep the warning and report missing coverage. The draft proposes UNVERIFIED as the combined status.<span>W1 v3 · Acceptance cases A09 and A10</span></li>
+<li hidden><b>Original rule · Prior traces</b>Check the exact filename and event ID in configured locations. Search bounded logs for filename, event ID and source path. Record a hit with its location and observation time.<span>H7 specification · Lines 95–101</span></li>
+<li hidden><b>Earlier wording · Conflict recorded</b>The original design required a matching CLEAR result before copying. The later owner decision keeps H7 warning-only.<span>Harness design · Lines 72 and 109, compared with W1 v3 scope 01</span></li>
+<li hidden data-gap><b>Gap · Referenced design unavailable</b>The parent ingestion algorithm was absent from the supplied files. Its wording remains unknown.<span>Harness design · Reference on line 15</span></li>
+</ul>
+</div>
+</div>
+<noscript>Enable JavaScript to step through the remaining records. The earlier design required CLEAR before copying. The owner confirmed warning-only behavior for H7. The referenced parent design was missing from the supplied material.</noscript>
+</section>
+<h2>What goes to the next Dragonfly?</h2>
+<section class="outcomes" aria-label="Discovery inventory">
+<article><code>ORIGINALS</code><p>Give each item a source and location. Keep the passage, revision and scope together. Separate expected behavior in a test from observed behavior in a run.</p></article>
+<article><code>CHANGES</code><p>Attach corrections to the affected rules. Keep previous wording and proposals visible so the next reader can trace the change.</p></article>
+<article><code>GAPS</code><p>Distinguish no match, denied access, incomplete text and unattempted checks. Include failed lookups and the remaining budget.</p></article>
+</section>
+<div class="references"><small>Design reference</small><p><a href="https://github.com/ejacklab/ejj-context-discovery/tree/7caba56fb3637e5a03daa09d8f8dae52e4416123">EJJ Context Discovery v0.3 ↗</a></p>
+<p>Dragonfly 04 collects and traces local evidence. Dragonfly 03 checks reliability, Dragonfly 02 checks relevance and Dragonfly 01 checks sufficiency.</p></div>
+<section class="handoff" aria-label="Handoff">
+<div><small>Context Discovery &nbsp; / &nbsp; Output</small><p>Send the inventory to Context Reliability. Keep original passages, source locations, corrections, conflicting records and lookup limits together so the next reviewer can check each claim.</p></div>
+<a href="dragonfly-03-context-reliability.html">Next · Dragonfly 03 — Context Reliability →</a>
+</section>
+</main>
+<footer><code>ejj-context-discovery</code><a href="#top">Back to top ↑</a><a href="https://github.com/661818yijack/VADA">VADA on GitHub ↗</a></footer>
+<script>
+const get = id => document.getElementById(id);
+const leads = [
+  {check:'V01 · Source coverage',gap:'The H7 requirements are missing from the inventory.',action:'Read the H7 requirements'},
+  {check:'V02 · Extraction',gap:'The acceptance clause about copying is missing from the inventory.',action:'Read the earlier clause'},
+  {check:'V03 · Dependencies',gap:'The harness design refers to a parent ingestion algorithm.',action:'Look for the parent design'}
+];
+const records = [...document.querySelectorAll('#inventory li')];
+const budget = get('budget');
+const read = get('read');
+let used = 0;
+function review(){
+  const left = Number(budget.value) - used;
+  const lead = leads[used];
+  const stopped = !lead || left === 0;
+  budget.disabled = used > 0;
+  records.forEach((item,i) => item.hidden = i >= 2 + used);
+  get('status').textContent = stopped ? 'INVENTORY WITH GAPS' : lead.check;
+  get('reason').textContent = !lead ? 'The final lookup found no parent design in this set. No other local leads remain.' :
+    stopped ? 'Budget spent. ' + (used === 1 ? 'The earlier copying clause and parent design remain unchecked.' : 'The parent design remains unchecked.') : lead.gap;
+  get('next').textContent = used + ' of ' + budget.value + ' lookups used · ' + left + ' left';
+  get('result').toggleAttribute('data-partial',stopped);
+  read.hidden = stopped;
+  if(!stopped) read.textContent = lead.action;
+}
+budget.addEventListener('change',review);
+read.addEventListener('click',()=>{
+  if(used >= Number(budget.value) || used === leads.length) return;
+  used++;
+  review();
+  if(read.hidden) get('reset').focus({preventScroll:true});
+});
+get('reset').addEventListener('click',()=>{
+  used = 0;
+  budget.value = '3';
+  review();
+  budget.focus({preventScroll:true});
+});
+review();
+</script>
+</body></html>

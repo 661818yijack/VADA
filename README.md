@@ -4,45 +4,36 @@
 
 VADA scouts. It reports what the evidence supports, where it disagrees, what limits apply and what remains unknown. It does not choose an option, recommend a design, propose actions or plan implementation.
 
-## Dragonfly 01 · Sufficiency
+## VADA 3.0 · Context workflow
 
-**VADA 3.0 design** · [Dragonfly 01 — Sufficiency Agent](dragonfly-01-sufficiency.html) · Download and open the HTML file in a browser to try the review controls offline.
+Start with **04** and follow the evidence through **03 → 02 → 01**. Each page is a standalone design with a flow diagram and an offline H7 example. To navigate between pages locally, keep all four HTML files in the same folder. The examples use illustrative records and make no live queries.
 
-One agent checks three conditions. Preparation runs once. Review and Hunting form a loop.
+| Dragonfly | Question | Output |
+| --- | --- | --- |
+| [04 · Context Discovery](dragonfly-04-context-discovery.html) | What do we already have? | Local inventory, original passages and missing sources |
+| [03 · Context Reliability](dragonfly-03-context-reliability.html) | Can we trust it here and now? | Findings with verification outcomes, dates and environments |
+| [02 · Context Relevance](dragonfly-02-context-relevance.html) | Which question does each finding answer? | Scores and unresolved pairs |
+| [01 · Context Sufficiency](dragonfly-01-context-sufficiency.html) | Do we have enough evidence? | Stop reasons or unanswered questions for another hunt |
 
-```mermaid
-flowchart TD
-    A["01 · Preparation"] --> B["02 · Review"]
-    B --> C{"Stop condition met?"}
-    C -->|No| D["03 · Hunt remaining gaps"]
-    D --> B
-    C -->|Yes| E["Report evidence and open gaps"]
-```
+New evidence from a hunt goes through Reliability and Relevance before it counts toward coverage. In the H7 examples, the harness warns about possible prior submissions, including deliberate duplicate tests. It never waits for approval or blocks the test.
 
-- **Coverage** · Stop when all required facts are supported, even before the first hunt.
-- **Novelty** · Stop when a completed hunt adds no material information.
-- **Budget** · Stop immediately when time runs out, including during a hunt. The example uses 20 minutes as a maximum.
+### 04 · Context Discovery
 
-Only coverage establishes sufficiency. The interactive example simulates the review logic. The Python checker below covers versions 1.0 and 2.0.
-
-## Dragonfly 02 · Relevance
-
-**VADA 3.0 design** · [Dragonfly 02 — Relevance Agent](dragonfly-02-relevance.html) · Open the downloaded HTML file in a browser to explore the H7 relevance matrix.
-
-Each virus takes one question and reviews every finding. Score direct answers **2**, useful partial information **1** and unrelated findings **0**. A pending judgment **?** calls for missing context. The demo uses the highest completed score per row once all its questions are scored.
+Use [Context Discovery](dragonfly-04-context-discovery.html) to trace an H7 correction back to an earlier rule and a missing reference. The design adapts [EJJ Context Discovery v0.3](https://github.com/ejacklab/ejj-context-discovery/tree/7caba56fb3637e5a03daa09d8f8dae52e4416123). Start with the request and existing decisions (L0), inspect direct sources (L1), then follow named local dependencies (L2). Keep proposals separate from confirmed decisions.
 
 ```mermaid
 flowchart TD
-    A["01 · Prepare questions and findings"] --> B["02 · Review each question independently"]
-    B --> C{"Any uncertain pairs?"}
-    C -->|Yes| D["03 · Hunt for missing context"]
-    D --> B
-    C -->|No| E["Return the relevance matrix"]
+    A["01 · Prepare local sources and inventory"] --> B["02 · Check sources, extraction and references"]
+    B --> C{"Reachable gap and budget left?"}
+    C -->|Yes| D["03 · Read the missing passage or dependency"]
+    D --> E["Record evidence or failed lookup"]
+    E --> B
+    C -->|No| F["Return inventory and any gaps"]
 ```
 
-## Dragonfly 03 · 时空蜻蜓 · ChronoFly v2
+### 03 · Context Reliability · ChronoFly v2 · 时空蜻蜓
 
-**VADA 3.0 design** · [ChronoFly v2 — Spacetime Dragonfly](dragonfly-03-chronofly.html) · Open the downloaded page to simulate the H7 reliability review offline.
+Use [Context Reliability](dragonfly-03-context-reliability.html) to check whether evidence of log access applies to a specific LabOps agent session.
 
 1. **Source verification** — Check time (时间) and environment (空间) first. Then assess provenance, authority and motivation.
 2. **Evidence verification** — Test claim support, citation alignment and contradictions before deciding whether to abstain.
@@ -61,6 +52,43 @@ flowchart TD
 ```
 
 A mismatch alone leaves the claim unresolved. Rejection requires applicable evidence that contradicts it.
+
+### 02 · Context Relevance
+
+Use [Context Relevance](dragonfly-02-context-relevance.html) to score six H7 findings against two questions.
+
+Each virus takes one question and reviews every finding. Score direct answers **2**, useful partial information **1** and unrelated findings **0**. A pending judgment **?** calls for missing context. The demo uses the highest completed score per row once all its questions are scored.
+
+```mermaid
+flowchart TD
+    A["01 · Prepare questions and findings"] --> B["02 · Review each question independently"]
+    B --> C{"Any uncertain pairs?"}
+    C -->|Yes| D["03 · Hunt for missing context"]
+    D -->|New verified context| B
+    D -->|No progress or time expired| F["Return matrix with pending pairs"]
+    C -->|No| E["Return the relevance matrix"]
+```
+
+### 01 · Context Sufficiency
+
+Use [Context Sufficiency](dragonfly-01-context-sufficiency.html) to test when another hunt is useful.
+
+One agent checks three conditions. Preparation runs once. Review and Hunting form a loop.
+
+```mermaid
+flowchart TD
+    A["01 · Preparation"] --> B["02 · Review"]
+    B --> C{"Stop condition met?"}
+    C -->|No| D["03 · Hunt remaining gaps"]
+    D --> B
+    C -->|Yes| E["Report evidence and open gaps"]
+```
+
+- **Coverage** · Stop when all required facts are supported, even before the first hunt.
+- **Novelty** · Stop when a completed hunt adds no material information.
+- **Budget** · Stop immediately when time runs out, including during a hunt. The example uses 20 minutes as a maximum.
+
+Only coverage establishes sufficiency. The interactive example simulates the review logic. The Python checker below covers versions 1.0 and 2.0.
 
 ## Scouting workflows
 
