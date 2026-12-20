@@ -6,7 +6,7 @@ VADA scouts. It reports what the evidence supports, where it disagrees, what lim
 
 ## Dragonfly 01 · Sufficiency
 
-**VADA 3.0 design** · [Interactive homepage](index.html) · Download and open the HTML file in a browser to try the review controls offline.
+**VADA 3.0 design** · [Dragonfly 01 — Sufficiency Agent](dragonfly-01-sufficiency.html) · Download and open the HTML file in a browser to try the review controls offline.
 
 One agent checks three conditions. Preparation runs once. Review and Hunting form a loop.
 
