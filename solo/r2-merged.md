@@ -1,0 +1,27 @@
+Round 2. 24 usable, 1 incomplete. Combine 2A1/4 by operator, 2A3/5 by rights, 2D4/5 by owner, 2G1/3 by channel and 2G2/4 as alternative rates. Discard blended investments. Use observed rates as anchors, no multiplying partial periods into annual results.
+
+- [2A1](https://www.sec.gov/Archives/edgar/data/1171486/000143774926034832/nrp20260930_10q.htm) read. NRP Q3 2026 $35.142M coal royalties, $4.40 combined per ton vs $4.51 prior Q3. Portfolio blend.
+- [2A2](https://www.sec.gov/Archives/edgar/data/1811074/000181107426000018/tpl-20251231.htm) read. Texas Pacific Land 2025 $411.677M oil and gas royalties. Staffed counterpart.
+- [2A3](https://www.sec.gov/Archives/edgar/data/319654/000119312526453311/pbt_10q_9-30-2026.htm) read. Permian Basin Q3 2026 $4,956,334 royalty income vs $7,258,464. Net overriding interests, cash distributions distinct.
+- [2A4](https://www.sec.gov/Archives/edgar/data/1171486/000143774926025784/ex_961869.htm) read. NRP Q2 2026 $4.25 per ton vs $5.17 prior Q2. Compare 2A1 without pooling.
+- [2A5](https://www.sec.gov/Archives/edgar/data/2142855/000121390026103083/ea0299258-04.htm) read. Permian constituent net royalty interests 75% and 95% of different underlying properties. Not share of gross production.
+- [2B1](https://www.via-la.com/licensing-programs/avc-h-264/) read. Via LA AVC codec schedule $0.20 per unit 100,001–5M then $0.10, enterprise cap $9.75M from 2017. Pool price, no single licensor take.
+- [2B2](https://developer.accuweather.com/documentation/overview) read. AccuWeather Elite $500/month 2.4M calls, $0.22 per additional thousand. Specialty pricing may differ.
+- [2B3](https://copyright.gov/licensing/m200a.pdf#page=1) read. Historical mechanical schedule 12.4¢ or 2.38¢ per minute, higher applies. Obsolete for 2027 forecast.
+- [2B4](https://artists.spotify.com/en/royalties-guide) read. Spotify allocates roughly two-thirds to recording and publishing. Streamshare, no fixed rate.
+- [2B5](https://developer.accuweather.com/pricing) blocked. AccuWeather pricing navigation only. No terms in rendered page.
+- [2D1](https://sedo.com/us/what-we-offer/price-list/?language=us&partnerid=324709&tracked=) read. Sedo 15% on direct marketplace Make Offer or auction sales. Different from backorder fee.
+- [2D2](https://photoai.com/pricing) read. Photo AI Pro $49/month, Starter $19, higher tier $99. No paid mix.
+- [2D3](https://www.afternic.com/sell-domains) read. Afternic default Boost 30%, Basic 25%, nameserver discounts available. Seller costs differ by market.
+- [2D4](https://levels.io/passed-10m-revenue-investment-gains/) read. Pieter Levels Sep 2026 $200k–250k monthly business revenue. $10M/year headline includes investment gains. Reject as precedent.
+- [2D5](https://levels.io/biz-expenses-dropped-to-300) read. Levels self-reports 20k paying customers per year across apps, $300/month headline omits Photo AI $7k GPU and $800 storage monthly. No margin claim.
+- [2G1](https://store.epicgames.com/news/epic-games-store-updates-revenue-share-keep-100-of-the-first-1m-per-product-per-year?lang=en-US) read. Epic Games Store first $1M net per product 100%, 88% thereafter. Annual reset from 2026. Publisher shares extra.
+- [2G2](https://create.roblox.com/docs/production/monetization/developer-exchange) read. Roblox standard $114 per 30,000 eligible Earned Robux, minimum balance 30k. Eligibility required.
+- [2G3](https://store.epicgames.com/news/epic-games-store-2025-year-in-review?lang=en-US+One+of+the+most+shocking+facts+is+that+players+only+spent+%24400+million+on+...) read. Epic 2025 third-party PC player spending $400M, +57%. Gross market evidence only.
+- [2G4](https://create.roblox.com/docs/production/monetization/18-plus-devex-rate) read. Roblox premium 0.0054 limited to qualifying US 18+ activity. Do not generalize.
+- [2G5](https://newsroom.collegeboard.org/class-2025-builds-decade-gains-ap-participation-and-performance) read. AP public school class of 2025 >4.8M exams by >1.3M graduates across school years. No private practice sales.
+- [2M1](https://www.sec.gov/Archives/edgar/data/894871/000162828026072147/aren-20260930.htm) read. Arena Q3 2026 $25.65 advertising revenue per 1k page views, 9 months $22.47 vs $24.16 previous. Corporate blend.
+- [2M2](https://www.beehiiv.com/case-studies/geekout-newsletter) read. Geekout operator described as solo, $18k Boosts in six months, $25k total cited. Vendor selection.
+- [2M3](https://www.beehiiv.com/case-studies/cyber-corsairs) read. Cyber Corsairs $40k newsletter ads in six months and reached 35k readers. No unit rates.
+- [2M4](https://www.beehiiv.com/case-studies/vegan-tech-nomad?via=mailerlite-alt) read. Vegan Tech Nomad $16k+ in under four months, mixed sources. $600 single ad email.
+- [2M5](https://1000wordsofsummer.substack.com/p/how-to-substack) read. Jami Attenberg $60 annual regular offer vs $45 promo. No paid volume.

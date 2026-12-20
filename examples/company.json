@@ -1,0 +1,11 @@
+{
+  "rounds_seconds": [112, 97, 95],
+  "round_complete": true,
+  "review_complete": true,
+  "material_change": true,
+  "newly_resolved": 0,
+  "action_changed": false,
+  "research_gaps": ["Same-company annual revenue, ownership and staffing evidence"],
+  "other_gaps": ["Inspect monthly settlements and vendor duties"],
+  "budget_exhausted": true
+}

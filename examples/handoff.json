@@ -1,0 +1,11 @@
+{
+  "rounds_seconds": [116, 113, 88],
+  "round_complete": true,
+  "review_complete": true,
+  "material_change": false,
+  "newly_resolved": 0,
+  "action_changed": false,
+  "research_gaps": [],
+  "other_gaps": ["Try both methods with permission", "Review a sample spread together"],
+  "budget_exhausted": true
+}

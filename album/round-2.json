@@ -1,0 +1,23 @@
+{
+  "summary": "Deduplicate shared workflow by F1–6. Proposed prioritize original layer and nonoverlap for identity, compare a generated variant after permission, recheck both people after every edit. Separate facial accuracy and naturalness. Digital paired layouts available with downloadable PDF. Physical proof is product-dependent. No images or account actions.",
+  "groups": {
+    "F1": {
+      "gap": "Masking can preserve identity but scaled, recolored, or printed copies are not pixel-identical."
+    },
+    "F2": {
+      "gap": "Two reference layouts are options, not tested winners."
+    },
+    "F3": {
+      "gap": "System-specific findings cannot predict Gemini or ChatGPT success."
+    },
+    "F4": {
+      "gap": "PDF portable, print provider compatibility not established."
+    },
+    "F5": {
+      "gap": "Single-spread proposal means digital mockup only for Blurb. Product choice not settled."
+    },
+    "F6": {
+      "gap": "No individual account or consent state known."
+    }
+  }
+}

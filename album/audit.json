@@ -1,0 +1,42 @@
+{
+  "counts": [
+    {
+      "round": "r1",
+      "groups": 5,
+      "pool": 88,
+      "ranked": 43,
+      "opened": 25,
+      "readable": 25,
+      "unreadable": 0
+    },
+    {
+      "round": "r2",
+      "groups": 6,
+      "pool": 159,
+      "ranked": 50,
+      "opened": 30,
+      "readable": 30,
+      "unreadable": 0
+    },
+    {
+      "round": "r3",
+      "groups": 4,
+      "pool": 83,
+      "ranked": 32,
+      "opened": 20,
+      "readable": 19,
+      "unreadable": 1
+    }
+  ],
+  "elapsed": {
+    "UTC": "2026-12-20 05:10:20–05:15:37",
+    "seconds": 317,
+    "round_ends_epoch": [
+      1797743536,
+      1797743649,
+      1797743737
+    ]
+  },
+  "counts_note": "Slots count by group. Distinct literal opened URLs: 72. Treat overlapping editions, variants and publishers as dependent evidence.",
+  "mapping": "F1 manual across rounds. F2 generative workflow and F3 evaluation in rounds 1 and 2 merged as round 3 F2. F4 digital and F6 privacy (split from F2/F4 in round 2) merged as round 3 F3. F5 print becomes round 3 F4. See the CSV and round summaries for scope."
+}

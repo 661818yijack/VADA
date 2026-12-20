@@ -1,0 +1,21 @@
+PG-HALT v0.1. 19 December 2026. Exploratory paired rerank of a saved answer. No data after this date.
+Question: Top 10 distinct routes to US$10M of company revenue earned Jan 1 to Dec 31 2027. One owner, no employees. AI, outside vendors and occasional contractors allowed. Permanent outsourced workforce, funding, business sale, GMV as intermediary, ARR as earned, bookings, multi-year totals as annual, profit substitution forbidden. Existing distribution/product allowed. Global. Same question as first hunt.
+Initialization: all four chains start with the original 10 in order, scored once under this new rubric. One proposal per chain per round. A proposal edits up to two entries or replaces them with new, distinct mechanisms. Unchanged entries inherit evidence. New order is descending row score, ties by original slot. No duplicate routes. No cross-chain pooling. Accept only a strictly higher TOTAL, all rows must still have a credible price, payout or volume source, payer, equation, solo mechanism, constraint, next check. No unqualified false claims, unverified factual increments earn nothing. Central reviewer checks material improvements against sources. Keep original parent for inadmissible proposals. After round 2 copy the best whole list into the weakest lane if lower; break high ties alphabetically first A-D and low ties last. Return single highest scoring list, not a union.
+HALT adaptation: question-derived requirements checked after each round. Stop early only if a verified full-year $10M sole-owner zero-employee case is found AND all 10 pass entry requirements, have scale evidence S>=1 and solo evidence O>=1, with no material unresolved contradiction in #1. Otherwise pursue missing evidence. Budget ceiling 3 rounds (12 proposals), mark unresolved. No new trials beyond this. Earlier check was shortlist sufficiency only. Historical comparison is not a compute-matched A/B test.
+Per route 0-10 evidence score (human-style judgment by coordinator, no probabilities). Different analogues may support different points. Grade on cited material. Do not infer ownership from headcount.
+S scale 0-3: 0 price/downloads/forecasts only; 1 actual monthly revenue >=$50k, a >=$500k launch, or >=10% of modeled annual unit volume sold for this route within a year; 2 actual or credibly reported same-line >=$1m in one completed 12 months, or annual paid units at least the scenario volume; 3 credible >=$10m annual seller revenue or annual creator payouts in this model (team allowed, published marketplace estimates labeled). Highest applicable only. Exclude GMV for middlemen.
+O one-person precedent 0-3: 0 none, 1 identified solo builder/solo founder operating the product but support, ownership or staffing unclear OR material external help, 2 explicit one-person/no employees operating claim without disclosed material regular human help, 3 exact proof of all target conditions incl revenue same year. If a founder hired later, qualify relevant period. Never assume S and O refer to the same business.
+P price 0-2: 0 invented price or residual payout per copy with no direct price anchor, 1 public quote/list or disclosed range for comparable offer anchoring assumption, 2 realized unit price from documented buyers OR actual platform payout threshold at target. Must be same billing basis; alternative price can change formula if supported.
+D demand 0-1: observed paid buyer / transaction / unit / paid-account count on same type of offer (explicit count or credible lower bound; number of sellers, downloads or free users insufficient).
+F fulfillment 0-1: specific credible way to delegate/automate delivery without an employee or permanent outsourced team, with concrete constraint and first test.
+Baseline scores S O P D F by original slot:
+1 2 2 0 0 1 (no count for fulfilled orders, $50k hypothetical)
+2 0 0 1 0 1 (BuiltWith)
+3 3 1 1 0 1 (GILI, Marketplace Pulse)
+4 0 0 1 0 1 (per-outcome AI; Polsia a different product)
+5 0 0 1 0 1 (SDK, $11950 listing)
+6 1 1 2 1 1 (Welsh)
+7 2 1 0 1 1 (Balatro >3.5M sold in 2024, creator share unknown)
+8 1 2 1 0 1 (Remote OK self-description, WWR price)
+9 0 1 0 0 1 (Widgetsmith paid conversion unknown, hypothetical net)
+10 3 0 2 0 1 (Epic creator threshold)

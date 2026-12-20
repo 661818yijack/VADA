@@ -1,0 +1,22 @@
+Round 1 merges 1R2/5 as one pool, 1S1/3 as one mechanism, and 1P1 supersedes A2.5 for verified statements. 17 read, 3 blocked including missing content. Keep forecast and gross proceeds separate. Prioritize actual unit settlement next.
+
+- [1R1](https://www.sec.gov/Archives/edgar/data/710752/000119312526081251/sbr_10-k_2025-12-31.htm) read. Sabine 2025 royalty income $77,061,857 vs $82,569,642. No employees, trustee administers multiple unitholders. Trust reporting differs from company earned sales.
+- [1R2](https://www.sec.gov/Archives/edgar/data/1549346/000154934626000008/sstk-20251231.htm) read. Shutterstock 2025 data, distribution and services $203.264M vs $175.251M. No pure data figure.
+- [1R3](https://www.sec.gov/Archives/edgar/data/1824403/000110465926078334/tm2618198d2_ars.pdf#page=52) read. Reservoir music publishing ~$117M in year ended March 2026, ~66% of revenue. Multiple works and artists, no solo share.
+- [1R4](https://www.sec.gov/Archives/edgar/data/1405495/000140549526000010/ex9912025q4pressrelease.htm) read. InterDigital FY2025 revenue $834M including $277.4M catch-up. Exclude reported ARR. No small portfolio economics.
+- [1R5](https://www.sec.gov/Archives/edgar/data/1549346/000154934626000007/a2025-q4_exx991xpressrelea.htm) read. Same pool as 1R2. Metadata deliveries plus distribution/services drove 16% growth. No pure AI sales.
+- [1S1](https://park.io/pricing) read. Park.io $99 only if domain obtained, some variable maximums. No operator fee split.
+- [1S2](https://builtwith.com/data-licensing) read. BuiltWith API starts $99/2,000 lookups, volume discounts, embedded products allowed but dataset resale barred. No paid counts.
+- [1S3](https://park.io/support) read. First backorder wins absent higher bids. Maximum bids can exceed paid prices. No realized distribution.
+- [1S4](https://www.sec.gov/Archives/edgar/data/1609711/000160971126000010/gddy-20251231.htm) read. GoDaddy FY2025 aftermarket revenue grew $53.2M. Increase only, wider than backorders.
+- [1S5](https://builtwith.com/plans?eco_features=SURVEY_TEMPLATE) read. BuiltWith Basic $295 and Enterprise $995 displayed. Billing cadence ambiguous in capture, demand unknown.
+- [1C1](https://store.steampowered.com/app/2379780/Balatro/) read. Steam Balatro A$21.95 regular and A$17.56 promotion. Australian currency, no US developer share.
+- [1C2](https://www.ca.ets.org/en/toefl/test-takers/ibt/test-prep/product-detail.html?id=TEL_2110) blocked. ETS navigation only, no SKU or price in opened text.
+- [1C3](https://www.gamedeveloper.com/business/manor-lords-sales-now-exceed-2-5-million-copies) read. Game Developer reports Hooded Horse saying over 2.5M Manor Lords copies sold. Cumulative, publisher support, no annual net.
+- [1C4](https://ir.roblox.com/news/news-details/2025/Roblox-Unveils-AI-Monetization-and-Performance-Innovations-for-Creators/default.aspx) blocked. Roblox URL inaccessible.
+- [1C5](https://support.udemy.com/hc/en-us/articles/229605728-Co-instructor-relationships-Rules-and-guidelines) blocked. Udemy redirect CSS loading error.
+- [1P1](https://www.growthunhinged.com/p/one-year-as-a-solopreneur) read. Poyar 88k+ readers and 700+ premium, brand partnerships 55%, $1M zero-staff goal forecast. $1,848 bought 940 subscribers, not premium. $15 price unconfirmed by text.
+- [1P2](https://help.mediavine.com/revenue-share) read. Mediavine new 2026 sites 75–90% by program, partner rows 80%. No absolute RPM.
+- [1P3](https://help.kit.com/en/articles/7973490-how-to-enable-paid-recommendations-in-the-creator-network) read. Kit $1–4+ per successful referral before 20% service and 3.5% transaction charges, no conversion rate.
+- [1P4](https://www.sec.gov/Archives/edgar/data/1117297/000119312526338042/qnst-ex99_1.htm) read. QuinStreet FY2026 $1.3B, up 18%. Aggregate performance marketing only.
+- [1P5](https://www.mediavine.com/case-study/optimized-ad-experience-delivers-15-5-rpm-growth/) read. Mediavine case RPM +15.5%, revenue +12%. Selection bias, no absolute yield.

@@ -1,0 +1,61 @@
+﻿Hunt,Route,Scale,Operator,Price,Demand,Fulfillment,Total,Miss,Joint,Rationale
+HALT,Equipment,2,2,0,0,1,5,1,0,Johnson’s 2014 sales and operator profile support a smaller distributor. The $50k order is hypothetical. Agent fees leave $1M.
+HALT,Data,0,0,1,0,1,2,0,0,BuiltWith lists a subscription price. No qualifying scale or solo precedent here.
+HALT,Premium product,3,1,1,0,1,6,0,0,Marketplace estimates support scale. GILI disclosed outside help and a price range.
+HALT,AI outcomes,0,0,1,0,1,2,0,0,Intercom lists a rate. The separate paying-customer example uses a different product.
+HALT,Component,0,0,1,0,1,2,0,0,The GoJS listing anchors price only.
+HALT,Course,1,1,2,1,1,6,0,0,"Welsh reported 2,850 sales at $566 and disclosed help. Launch evidence only."
+HALT,Game,2,1,0,1,1,5,0,0,Balatro sales exceed modeled units. Solo development and publishing help. Royalty unknown.
+HALT,Job board,1,2,1,0,1,5,0,0,Remote OK reports one month and describes solo operation. WWR lists a fee. This answer omits the later support caveat.
+HALT,Utility,0,1,0,0,1,2,0,0,Widgetsmith supplies a builder example. Downloads cannot establish paid demand.
+HALT,Platform payouts,3,0,2,0,1,6,0,0,Epic supplies the annual payout threshold. No employer or paid transaction count.
+Parallel Greedy + HALT,Equipment,3,2,2,1,1,9,1,0,"CDW sales and one district payment across invoices, plus a separate small operator. A fee-only version earns $1.029M."
+Parallel Greedy + HALT,Hosted sites,3,2,2,1,1,9,0,0,Squarespace’s paid accounts and blended yield came after the early solo period.
+Parallel Greedy + HALT,Research,3,2,2,1,1,9,0,0,"MarketWise scale, Free Press reader price and volume, Ballen’s small solo example. Different operators."
+Parallel Greedy + HALT,Art auction,3,1,2,1,1,8,0,0,"One high-value sale and seller proceeds, with family help. No repeatability evidence."
+Parallel Greedy + HALT,Job board,3,1,2,1,1,8,0,0,ZipRecruiter employer revenue and count. Remote OK outside support lowers solo credit.
+Parallel Greedy + HALT,Dating app,3,1,2,1,1,8,0,0,Bumble payer yield and count. A separate solo founder has unclear staffing.
+Parallel Greedy + HALT,Premium product,3,1,1,0,1,6,0,0,Same marketplace and GILI evidence as Hunt 1.
+Parallel Greedy + HALT,Course,1,1,2,1,1,6,0,0,Same launch and assistance evidence as Hunt 1.
+Parallel Greedy + HALT,Platform payouts,3,0,2,0,1,6,0,0,Same Epic payout distribution as Hunt 1.
+Parallel Greedy + HALT,Game,2,1,0,1,1,5,0,0,Same unit and developer evidence as Hunt 1.
+Three stages,Component,3,2,1,0,1,7,1,0,"Qt distribution scale, Sidekiq operator claim and tariff. No paid count isolated to redistribution. Tier shift leaves $9.960M."
+Three stages,Data,3,2,1,0,1,7,1,0,"ZoomInfo subscription scale, Wappalyzer no-hire claim and BuiltWith quote. No qualifying account count. Mix leaves $9.945M."
+Three stages,Lease,3,0,1,1,1,6,1,0,GLPI has one income-producing lease. The industrial rate is a separate contract benchmark. April start yields $9M.
+Three stages,Course,1,0,2,1,1,5,1,0,Welsh sales and yield. The operating plan describes a hypothetical owner. The route lacks actual staffing detail. Refunds leave $9.679M.
+Three stages,Equipment,3,0,1,0,1,5,1,0,CDW scale. A district approval gives a quoted hardware price without proof of payment. Losing one lot leaves $9.316M.
+Three stages,Research,3,0,1,1,1,6,1,0,"Value Line scale, Free Press paid readership, Pragmatic Engineer tariff. No qualifying solo claim. Discounts leave $9.6M."
+Three stages,Utility,3,0,2,1,1,7,1,0,"Sleep Cycle subscription scale and count, Apollo’s paid annual average. A developer mentioning a part-time engineer does not establish solo operation. Lower yield leaves $9M."
+Three stages,Job board,3,0,1,1,1,6,1,0,"ZipRecruiter scale, estimated paid postings and WWR price. A founder name without staffing evidence earns zero solo credit. Lower yield leaves $9M."
+Three stages,Game,2,1,0,1,1,5,1,0,Balatro exceeds target units with a solo developer and publisher. Royalty remains unknown. Lower yield leaves $8.4M.
+Three stages,Music,0,0,0,0,1,1,1,0,"Global royalty generation spans recipients. No individual seller yield, payout threshold, or paid unit count. Lower entitlement leaves $9.24M."
+Dragonfly Guided Search,Component,3,2,1,0,1,7,1,0,"Qt distribution scale, Sidekiq operator claim and tariff. No paid count isolated to redistribution. Tier shift leaves $9.960M."
+Dragonfly Guided Search,Data,3,2,1,0,1,7,1,0,"ZoomInfo subscription scale, Wappalyzer no-hire claim and BuiltWith quote. No qualifying account count. Mix leaves $9.945M."
+Dragonfly Guided Search,Lease,3,0,1,1,1,6,1,0,GLPI has one income-producing lease. The industrial rate is a separate contract benchmark. April start yields $9M.
+Dragonfly Guided Search,Course,1,1,2,1,1,6,1,1,Welsh disclosed workload and help across periods. One operator point. Conversion rates and 5% order loss give a prospect threshold. Refund case retained.
+Dragonfly Guided Search,Equipment,3,0,1,0,1,5,1,0,CDW scale. A district approval gives a quoted hardware price without proof of payment. Losing one lot leaves $9.316M.
+Dragonfly Guided Search,Research,3,0,2,1,1,7,1,1,"NYT news-only realized yield per 28 days adds one price point. A loss of 5,000 readers and discounted renewals give a new limit. Original price-mix miss retained."
+Dragonfly Guided Search,Utility,3,0,2,1,1,7,1,0,"Sleep Cycle subscription scale and count, Apollo’s paid annual average. A developer mentioning a part-time engineer does not establish solo operation. Lower yield leaves $9M."
+Dragonfly Guided Search,Job board,3,0,1,1,1,6,1,0,"ZipRecruiter scale, estimated paid postings and WWR price. A founder name without staffing evidence earns zero solo credit. Lower yield leaves $9M."
+Dragonfly Guided Search,Game,2,1,0,1,1,5,1,1,The direct-sale settlement still cannot establish a publisher royalty. Lower volume and a further contractual share give a conditional threshold. Original royalty miss retained.
+Dragonfly Guided Search,Music,0,0,0,0,1,1,1,0,"Global royalty generation spans recipients. No individual seller yield, payout threshold, or paid unit count. Lower entitlement leaves $9.24M."
+VADA v0.1,Producing oil and gas royalties,3,0,2,1,1,7,1,0,"Texas Pacific Land reported 12.613M barrels of oil equivalent in royalty volumes and $411.677M of 2025 oil and gas royalties, about $32.64 per BOE. This is a staffed portfolio and a commodity mix. Mesabi and Sabine are multi-holder structures even where payroll is zero."
+VADA v0.1,Triple-net rental property,3,0,1,1,1,6,1,0,"GLPI reported $1.15B in 2024 building base rent. Two properties bought for about $395M had $32.2M combined initial annual cash rent under a new contract. At the same ratio, $10M implies about $123M of property. Contract cash and earned rent can differ. Alpine reported zero employees with a standing external manager, excluded here."
+VADA v0.1,Expiring-domain backorders,1,2,1,0,1,5,1,1,Park.io’s founder reported more than $150k in a month with no employees. Its $99 standard order is charged only on success. The interview gives neither annual volume nor an auction proceeds split.
+VADA v0.1,Premium game,2,1,0,1,1,5,1,0,Balatro reached 5M copies in under a year. One developer and a publisher made that possible. Public retail prices cannot establish developer proceeds.
+VADA v0.1,Self-service AI software,0,2,1,1,1,5,1,0,"Photo AI lists $49 monthly. Separately, reporting describes Ben Broca with 10,000 paying AI-tool customers and no employees. Outside funding leaves ownership unclear. His $10M figure was a forecast. Levels described $200k–250k monthly across businesses, with investments in the headline."
+VADA v0.1,Patent licenses,3,0,0,0,1,4,1,0,Acacia recognized $76.865M in paid-up license revenue in 2025 using staffed operations. Six new agreements across types do not imply a representative license price.
+VADA v0.1,Music publishing rights,3,0,0,0,1,4,1,0,Reservoir reported roughly $117M of annual music publishing revenue. Spotify figures span recipients. Only the company’s earned contractual share belongs here.
+VADA v0.1,Self-published eBook catalog,0,0,1,0,1,2,1,1,"Assume a $9.99 ex-tax price and about $0.06 delivery. Eligible KDP sales at 70% approximate $6.95, others at 35% about $3.50. Amazon reported over 2,000 authors above $100k in royalties during 2022 across formats. No comparable paid volume verified."
+VADA v0.1,Proprietary weather API,0,0,1,0,1,2,1,0,"AccuWeather lists Elite at $500 per month with 2.4M monthly calls. At that ceiling, 1,750 average accounts could use 4.2B calls monthly. This assumes an independently licensed feed. No paying subscriber count verified here."
+VADA v0.1,Merchant referral publisher,0,0,1,0,1,2,1,1,"Shopify lists $150 in selected markets, versus $25 in others. Only eligible full-price merchants count. At an assumed 1% qualified conversion rate, 7M clicks are required for the modeled 70,000."
+B2 sensitivity only,Expiring-domain backorders,1,2,1,0,1,5,1,1,Park.io’s founder reported more than $150k in a month with no employees. Its $99 standard order is charged only on success. The interview gives neither annual volume nor an auction proceeds split.
+B2 sensitivity only,Premium game,2,1,0,1,1,5,1,0,Balatro reached 5M copies in under a year. One developer and a publisher made that possible. Public retail prices cannot establish developer proceeds.
+B2 sensitivity only,Paid specialist publication,3,2,2,1,1,9,1,1,"Growth Unhinged reported 700+ premium subscribers. A secondary account describes zero employees. By contrast, the staffed NYT reported 1.47M news-only digital subscribers at year end and FY2025 news-only ARPU of $12.57 per 28 days. Its scale clears $10M, including a reported $66.4M annual decline in that line with substantial positive revenue remaining. The $1M goal included brand deals and advising. Poyar did not establish standalone annual subscription revenue."
+B2 sensitivity only,Patent licenses,3,0,0,0,1,4,1,0,Acacia recognized $76.865M in paid-up license revenue in 2025 using staffed operations. Six new agreements across types do not imply a representative license price.
+B2 sensitivity only,Proprietary weather API,0,0,1,0,1,2,1,0,"AccuWeather lists Elite at $500 per month with 2.4M monthly calls. At that ceiling, 1,750 average accounts could use 4.2B calls monthly. This assumes an independently licensed feed. No paying subscriber count verified here."
+B2 sensitivity only,Merchant referral publisher,0,0,1,0,1,2,1,1,"Shopify lists $150 in selected markets, versus $25 in others. Only eligible full-price merchants count. At an assumed 1% qualified conversion rate, 7M clicks are required for the modeled 70,000."
+B2 sensitivity only,Music publishing rights,3,0,0,0,1,4,1,0,Reservoir reported roughly $117M of annual music publishing revenue. Spotify figures span recipients. Only the company’s earned contractual share belongs here.
+B2 sensitivity only,Producing oil and gas royalties,3,0,2,1,1,7,1,0,"Texas Pacific Land reported 12.613M barrels of oil equivalent in royalty volumes and $411.677M of 2025 oil and gas royalties, about $32.64 per BOE. This is a staffed portfolio and a commodity mix. Mesabi and Sabine are multi-holder structures even where payroll is zero."
+B2 sensitivity only,Advertising on an owned utility,3,0,2,0,1,6,1,1,Arena reported $25.65 per thousand page views in Q3 2026 and $22.47 over nine months. Corporate traffic mix differs. Duolingo reported $79.725M advertising in 2025. Page views alone do not count as paid buyers.
+B2 sensitivity only,Self-service AI software,0,2,1,1,1,5,1,0,"Photo AI lists $49 monthly. Separately, reporting describes Ben Broca with 10,000 paying AI-tool customers and no employees. Outside funding leaves ownership unclear. His $10M figure was a forecast. Levels described $200k–250k monthly across businesses, with investments in the headline."
